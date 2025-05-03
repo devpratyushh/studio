@@ -42,11 +42,11 @@
 
     --radius: 0.75rem; /* Slightly larger radius */
 
-    /* Neon Colors - Keep as defined previously */
-    --neon-linkedin: #0A66C2;
-    --neon-x: #ffffff;
-    --neon-devto: #ffffff;
-    --neon-instagram: #E1306C;
+    /* Neon Colors */
+    --neon-linkedin: #0A66C2; /* LinkedIn Blue */
+    --neon-x: #ffffff;       /* White for X/Twitter */
+    --neon-devto: #ffffff;     /* White for Dev.to */
+    --neon-instagram: #E1306C; /* Instagram Gradient Pinkish */
   }
 
   .dark {
@@ -93,11 +93,22 @@
     @apply border-border;
   }
   body {
-    @apply bg-gradient-to-br from-[hsl(25,100%,95%)] via-[hsl(18,100%,90%)] to-[hsl(10,90%,85%)] text-foreground; /* Peach gradient background */
+    /* Existing gradient, but make it larger and animate */
+    @apply bg-gradient-to-br from-[hsl(25,100%,95%)] via-[hsl(18,100%,90%)] to-[hsl(10,90%,85%)] text-foreground;
+    background-size: 400% 400%; /* Make the background much larger than the viewport */
+    animation: fluidGradient 15s ease infinite; /* Apply the animation */
     font-family: 'Inter', sans-serif; /* Ensure Inter font is used if available */
      /* Default to light theme */
   }
 }
+
+/* Keyframes for fluid gradient animation */
+@keyframes fluidGradient {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
 
 /* Utility for glassy effect - adjusted for peach theme */
 @layer utilities {
@@ -113,7 +124,7 @@
     @apply transition-all duration-300 ease-in-out;
   }
 
-   /* Neon Effect Styles - Keep as is */
+   /* Neon Effect Styles */
   .neon-base {
     @apply transition-all duration-300;
     filter: drop-shadow(0 0 0.2rem var(--neon-color)) drop-shadow(0 0 0.5rem var(--neon-color));
@@ -132,13 +143,15 @@
       @apply neon-base;
       --neon-color: var(--neon-x);
       color: var(--neon-x);
-      .dark & { --neon-color: #000; color: #000; } /* Adjust X color for dark mode if needed */
+      /* Dark mode adjustment for better visibility if needed */
+      .dark & { --neon-color: #ccc; color: #ccc; }
   }
    .neon-devto {
       @apply neon-base;
       --neon-color: var(--neon-devto);
       color: var(--neon-devto);
-       .dark & { --neon-color: #000; color: #000; } /* Adjust Dev.to color for dark mode if needed */
+       /* Dark mode adjustment for better visibility if needed */
+       .dark & { --neon-color: #ccc; color: #ccc; }
    }
   .neon-instagram {
       @apply neon-base;

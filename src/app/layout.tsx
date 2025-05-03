@@ -22,10 +22,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Removed 'dark' class to default to light theme based on globals.css
+    // Removed 'dark' class to default to light theme
+    // Added 'animated-gradient' class to apply the animation from globals.css
     <html lang="en">
-      <body className={cn(inter.variable, "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8")}> {/* Center content */}
-        {/* Removed container mx-auto to allow page.tsx to control max-width */}
+      <body className={cn(
+        inter.variable,
+        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8" // Keep existing layout styles
+        // The animation is now applied directly via the body tag selector in globals.css
+        )}>
         <main className="flex-grow w-full flex items-center justify-center">
           {children}
         </main>
