@@ -72,30 +72,16 @@ export default function Home() {
 
   // Define links for other categories (excluding those now in socialLinks)
   const developmentLinks = [
-    // These are now handled by socialLinks
-    // { href: 'https://github.com/devpratyushh', label: 'GitHub', icon: <Github /> },
-    // { href: 'https://www.linkedin.com/in/devpratyush', label: 'LinkedIn', icon: <Linkedin /> },
-    // { href: 'https://dev.to/devpratyush', label: 'Dev.to', icon: <Code /> },
-    // { href: 'https://x.com/DevPratyush1', label: 'X (Dev)', icon: <Twitter /> },
+    // Empty now, as all dev-related links were social media/platforms
   ];
 
     const contentLinks = [
-        // These are now handled by socialLinks
-        // { href: 'https://www.instagram.com/dev.pratyushh/', label: 'Photography Instagram', icon: <Instagram /> },
-        // { href: 'https://unsplash.com/@devpratyush', label: 'Unsplash', icon: <Camera /> },
-        // { href: 'https://500px.com/p/devpratyush', label: '500px', icon: <Camera /> },
-         { href: 'https://www.playbook.com/s/mishra/wallpapers', label: 'Wallpapers', icon: <Wallpaper /> }, // Keep specific ones if desired
+        // Only keep non-social links
+         { href: 'https://www.playbook.com/s/mishra/wallpapers', label: 'Wallpapers', icon: <Wallpaper /> },
     ];
 
    const miscLinks = [
-       // These are now handled by socialLinks
-       // { href: 'https://links.devpratyush.in.net/', label: 'All My Links', icon: <LinkIcon /> },
-       // { href: 'https://devpratyush.in.net/', label: 'Personal Website', icon: <Rss /> },
-       // { href: 'https://www.instagram.com/mishra.pratyush/', label: 'Personal Instagram', icon: <Instagram /> },
-       // { href: 'https://letterboxd.com/devpratyush/', label: 'Letterboxd', icon: <Film /> },
-       // { href: 'https://x.com/dev_pratyushh', label: 'X (Personal)', icon: <Twitter /> },
-       // { href: 'https://www.reddit.com/user/devpratyushmishra/', label: 'Reddit', icon: <Code /> /* Replace with Reddit icon if available or use generic */ },
-       // { href: 'https://t.me/devpratyush', label: 'Telegram', icon: <Send /> }, // Assuming Send icon for Telegram
+        // Empty now, as all misc links were social media/platforms or personal site
    ];
 
 

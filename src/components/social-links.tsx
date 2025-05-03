@@ -112,7 +112,8 @@ const getPlatformFromUrl = (url: string): string => {
 export function SocialLinks({ links }: SocialLinksProps) {
   return (
     <TooltipProvider>
-      <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 mt-2">
+      {/* Added mt-2 for spacing below the name and mb-2 for spacing above the description */}
+      <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 mt-2 mb-2">
         {links.map((link, index) => (
           <Tooltip key={index}>
             <TooltipTrigger asChild>

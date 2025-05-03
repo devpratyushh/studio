@@ -23,9 +23,9 @@ export function ProfileCard({ name, imageUrl, socialLinks }: ProfileCardProps) {
           />
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">{name}</h1>
-        <p className="text-sm md:text-base text-muted-foreground mt-1 mb-4">High School Student | Coder | Photographer</p>
-        {/* Add SocialLinks component here */}
+        {/* Add SocialLinks component here, right after the name */}
         <SocialLinks links={socialLinks} />
+        <p className="text-sm md:text-base text-muted-foreground mt-2 mb-4">High School Student | Coder | Photographer</p>
       </CardContent>
     </Card>
   );
