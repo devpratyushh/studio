@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
+import { SocialLinks, type SocialLink } from './social-links'; // Import SocialLinks
 
 interface ProfileCardProps {
   name: string;
   imageUrl: string;
+  socialLinks: SocialLink[]; // Add socialLinks prop
 }
 
-export function ProfileCard({ name, imageUrl }: ProfileCardProps) {
+export function ProfileCard({ name, imageUrl, socialLinks }: ProfileCardProps) {
   return (
     <Card className="glassy overflow-hidden w-full max-w-md mx-auto">
       <CardContent className="flex flex-col items-center p-6 text-center">
@@ -21,7 +23,9 @@ export function ProfileCard({ name, imageUrl }: ProfileCardProps) {
           />
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">{name}</h1>
-        <p className="text-sm md:text-base text-muted-foreground mt-1">High School Student | Coder | Photographer</p>
+        <p className="text-sm md:text-base text-muted-foreground mt-1 mb-4">High School Student | Coder | Photographer</p>
+        {/* Add SocialLinks component here */}
+        <SocialLinks links={socialLinks} />
       </CardContent>
     </Card>
   );
