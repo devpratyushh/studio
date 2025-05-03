@@ -93,27 +93,52 @@
     @apply border-border;
   }
   body {
-    /* Adjusted gradient for more vibrant colors and faster flow */
-    @apply bg-gradient-to-br from-[hsl(10,95%,80%)] via-[hsl(25,90%,75%)] to-[hsl(40,100%,70%)] text-foreground;
-    background-size: 300% 300%; /* Slightly smaller size for faster visual movement */
-    animation: fluidGradient 10s ease infinite alternate; /* Faster duration, alternate direction */
+    @apply bg-background text-foreground; /* Set plain background */
     font-family: 'Inter', sans-serif; /* Ensure Inter font is used if available */
+    @apply relative overflow-hidden; /* Needed for positioning the bubble */
      /* Default to light theme */
   }
 }
 
-/* Keyframes for fluid gradient animation - Adjusted for alternate direction */
-@keyframes fluidGradient {
+/* Floating Bubble Style */
+.floating-bubble {
+  @apply absolute rounded-full;
+  width: 150vmax; /* Large size */
+  height: 150vmax; /* Large size */
+  left: 50%; /* Center horizontally initially */
+  top: 50%; /* Center vertically initially */
+  /* transform: translate(-50%, -50%); /* Adjusted in animation */
+  background: linear-gradient(135deg, hsl(10, 95%, 80%), hsl(25, 90%, 75%), hsl(40, 100%, 70%));
+  background-size: 200% 200%;
+  animation: floatBubble 12s ease infinite alternate, moveBubble 20s linear infinite alternate; /* Faster animations */
+  filter: blur(120px); /* Strong blur */
+  opacity: 0.7; /* Adjust opacity */
+  z-index: -1; /* Behind content */
+}
+
+
+/* Keyframes for bubble gradient shift */
+@keyframes floatBubble {
 	0% { background-position: 0% 50%; }
 	50% { background-position: 100% 50%; }
 	100% { background-position: 0% 50%; }
+}
+
+/* Keyframes for bubble movement */
+@keyframes moveBubble {
+  0% { transform: translate(-30%, -30%) rotate(0deg); }
+  25% { transform: translate(-70%, -40%) rotate(45deg); }
+  50% { transform: translate(-50%, -70%) rotate(90deg); }
+  75% { transform: translate(-30%, -60%) rotate(135deg); }
+  100% { transform: translate(-30%, -30%) rotate(180deg); }
 }
 
 
 /* Utility for glassy effect - adjusted for peach theme */
 @layer utilities {
   .glassy {
-    @apply bg-background/70 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg dark:bg-card/70 dark:border-black/10;
+    /* Increased blur, slightly more transparent background, stronger border */
+    @apply bg-background/60 backdrop-blur-xl border border-white/30 rounded-2xl shadow-xl dark:bg-card/60 dark:border-black/20;
   }
    .glassy-link-button {
      /* Style for the link buttons inside the main container */
@@ -159,4 +184,3 @@
       color: var(--neon-instagram);
   }
 }
-

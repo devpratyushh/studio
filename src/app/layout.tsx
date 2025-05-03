@@ -22,15 +22,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Removed 'dark' class to default to light theme
-    // Added 'animated-gradient' class to apply the animation from globals.css
     <html lang="en">
       <body className={cn(
         inter.variable,
-        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8" // Keep existing layout styles
-        // The animation is now applied directly via the body tag selector in globals.css
+        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8 relative" // Removed gradient animation class, added relative positioning
         )}>
-        <main className="flex-grow w-full flex items-center justify-center">
+        {/* Add the floating bubble element */}
+        <div className="floating-bubble"></div>
+        <main className="flex-grow w-full flex items-center justify-center z-10"> {/* Ensure main content is above the bubble */}
           {children}
         </main>
         <Toaster />
