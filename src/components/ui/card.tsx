@@ -30,13 +30,14 @@ const CardHeader = React.forwardRef<
 CardHeader.displayName = "CardHeader"
 
 const CardTitle = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
+  HTMLParagraphElement, // Changed from HTMLDivElement to match usage as heading
+  React.HTMLAttributes<HTMLHeadingElement> // Changed to HTMLHeadingElement attributes
 >(({ className, ...props }, ref) => (
-  <div
+  // Use h3 or appropriate heading level semantically
+  <h3
     ref={ref}
     className={cn(
-      "text-2xl font-semibold leading-none tracking-tight",
+      "text-2xl font-semibold leading-none tracking-tight", // Keep styling consistent
       className
     )}
     {...props}
@@ -45,16 +46,17 @@ const CardTitle = React.forwardRef<
 CardTitle.displayName = "CardTitle"
 
 const CardDescription = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
+  HTMLParagraphElement, // Changed from HTMLDivElement
+  React.HTMLAttributes<HTMLParagraphElement> // Changed to HTMLParagraphElement attributes
 >(({ className, ...props }, ref) => (
-  <div
+  <p // Use p tag for description
     ref={ref}
     className={cn("text-sm text-muted-foreground", className)}
     {...props}
   />
 ))
 CardDescription.displayName = "CardDescription"
+
 
 const CardContent = React.forwardRef<
   HTMLDivElement,
@@ -76,4 +78,6 @@ const CardFooter = React.forwardRef<
 ))
 CardFooter.displayName = "CardFooter"
 
+
+// Export only necessary components if others become unused
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
