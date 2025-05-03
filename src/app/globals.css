@@ -95,7 +95,7 @@
   body {
     @apply bg-background text-foreground; /* Set plain background */
     font-family: 'Inter', sans-serif; /* Ensure Inter font is used if available */
-    @apply relative overflow-hidden; /* Needed for positioning the bubble */
+    @apply relative overflow-x-hidden; /* Needed for positioning the bubble, prevent horizontal scroll */
      /* Default to light theme */
   }
 }
@@ -133,13 +133,41 @@
   100% { transform: translate(-30%, -30%) rotate(180deg); }
 }
 
+/* Keyframes for shine effect */
+@keyframes shine {
+  from { transform: translateX(-100%) skewX(-20deg); opacity: 0.1; }
+  50% { opacity: 0.3; }
+  to { transform: translateX(100%) skewX(-20deg); opacity: 0.1; }
+}
+
 
 /* Utility for glassy effect - adjusted for peach theme */
 @layer utilities {
   .glassy {
     /* Increased blur, more transparent background, subtle border */
-    @apply bg-background/30 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-xl dark:bg-card/30 dark:border-black/10;
+    @apply relative overflow-hidden; /* Needed for shine effect */
+    @apply bg-background/20 backdrop-blur-3xl border border-white/5 rounded-2xl shadow-2xl dark:bg-card/20 dark:border-black/5;
+    @apply transition-all duration-300; /* Add transition for smoothness */
   }
+
+  /* Shine effect pseudo-element */
+  .glassy::before {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.2) 50%, transparent 75%);
+    background-size: 200% 100%;
+    opacity: 0; /* Start hidden */
+    transform: translateX(-100%) skewX(-20deg); /* Start off-screen left and skewed */
+    transition: none; /* Animation handles the timing */
+    z-index: 1; /* Above background, below content */
+    pointer-events: none; /* Don't interfere with clicks */
+  }
+
+  .glassy:hover::before {
+    animation: shine 1.5s ease-out; /* Play animation on hover */
+  }
+
+
    .glassy-link-button {
      /* Style for the link buttons inside the main container */
     @apply bg-background/30 backdrop-blur-xl border border-white/10 rounded-xl shadow-md hover:bg-background/50 transition-colors duration-200 dark:bg-secondary/30 dark:border-white/10 dark:hover:bg-secondary/50;
