@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    /* Peach/Orange Theme based on the image */
+    /* Peach/Orange Theme based on the image - Adjusted for more vibrancy */
     --background: 18 100% 97%; /* Light Peach */
     --foreground: 15 60% 15%; /* Dark Brown/Black */
 
@@ -93,16 +93,16 @@
     @apply border-border;
   }
   body {
-    /* Existing gradient, but make it larger and animate */
-    @apply bg-gradient-to-br from-[hsl(25,100%,95%)] via-[hsl(18,100%,90%)] to-[hsl(10,90%,85%)] text-foreground;
-    background-size: 400% 400%; /* Make the background much larger than the viewport */
-    animation: fluidGradient 15s ease infinite; /* Apply the animation */
+    /* Adjusted gradient for more vibrant colors and faster flow */
+    @apply bg-gradient-to-br from-[hsl(10,95%,80%)] via-[hsl(25,90%,75%)] to-[hsl(40,100%,70%)] text-foreground;
+    background-size: 300% 300%; /* Slightly smaller size for faster visual movement */
+    animation: fluidGradient 10s ease infinite alternate; /* Faster duration, alternate direction */
     font-family: 'Inter', sans-serif; /* Ensure Inter font is used if available */
      /* Default to light theme */
   }
 }
 
-/* Keyframes for fluid gradient animation */
+/* Keyframes for fluid gradient animation - Adjusted for alternate direction */
 @keyframes fluidGradient {
 	0% { background-position: 0% 50%; }
 	50% { background-position: 100% 50%; }
@@ -159,3 +159,4 @@
       color: var(--neon-instagram);
   }
 }
+
