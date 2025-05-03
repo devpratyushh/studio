@@ -8,11 +8,12 @@ import { cn } from "@/lib/utils";
 const inter = Inter({
   variable: '--font-inter',
   subsets: ['latin'],
+  display: 'swap', // Ensure font loads properly
 });
 
 export const metadata: Metadata = {
-  title: "Pratyush's Hub",
-  description: "A compilation of Pratyush's links.",
+  title: "Pratyush Mishra", // Updated title
+  description: "Pratyush Mishra's Links - Content Creator | Developer", // Updated description
 };
 
 export default function RootLayout({
@@ -23,8 +24,9 @@ export default function RootLayout({
   return (
     // Removed 'dark' class to default to light theme based on globals.css
     <html lang="en">
-      <body className={cn(inter.variable, "font-sans antialiased min-h-screen flex flex-col")}>
-        <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
+      <body className={cn(inter.variable, "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8")}> {/* Center content */}
+        {/* Removed container mx-auto to allow page.tsx to control max-width */}
+        <main className="flex-grow w-full flex items-center justify-center">
           {children}
         </main>
         <Toaster />
@@ -32,5 +34,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-    

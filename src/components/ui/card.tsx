@@ -1,3 +1,4 @@
+
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -30,14 +31,14 @@ const CardHeader = React.forwardRef<
 CardHeader.displayName = "CardHeader"
 
 const CardTitle = React.forwardRef<
-  HTMLParagraphElement, // Changed from HTMLDivElement to match usage as heading
-  React.HTMLAttributes<HTMLHeadingElement> // Changed to HTMLHeadingElement attributes
+  HTMLParagraphElement, // Keep as p if used within CardHeader, but use h2 semantically if appropriate
+  React.HTMLAttributes<HTMLHeadingElement> // Use HeadingElement attributes
 >(({ className, ...props }, ref) => (
-  // Use h3 or appropriate heading level semantically
-  <h3
+  // Use h2 or appropriate heading level semantically
+  <h2
     ref={ref}
     className={cn(
-      "text-2xl font-semibold leading-none tracking-tight", // Keep styling consistent
+      "text-xl font-semibold leading-none tracking-tight", // Adjusted size
       className
     )}
     {...props}
@@ -46,10 +47,10 @@ const CardTitle = React.forwardRef<
 CardTitle.displayName = "CardTitle"
 
 const CardDescription = React.forwardRef<
-  HTMLParagraphElement, // Changed from HTMLDivElement
-  React.HTMLAttributes<HTMLParagraphElement> // Changed to HTMLParagraphElement attributes
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p // Use p tag for description
+  <p
     ref={ref}
     className={cn("text-sm text-muted-foreground", className)}
     {...props}
@@ -79,5 +80,4 @@ const CardFooter = React.forwardRef<
 CardFooter.displayName = "CardFooter"
 
 
-// Export only necessary components if others become unused
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
