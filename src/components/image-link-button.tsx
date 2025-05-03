@@ -19,13 +19,13 @@ export function ImageLinkButton({ href, label, description, icon, isFeatured }: 
       target="_blank" // Open in new tab/window
       rel="noopener noreferrer"
       className={cn(
-        "glassy-link-button glassy-hover-target relative", // Use new glassy style for links
+        "glassy-link-button glassy-hover-target relative", // Use updated glassy style for links
         "hover:scale-[1.02] transform transition-transform duration-200", // Subtle scale effect
         "text-left" // Ensure text aligns left
       )}
     >
       {/* Icon */}
-      {icon && <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 p-1 shadow-inner"> {/* Icon background */}
+      {icon && <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center"> {/* Removed icon background */}
                 {icon}
               </div>}
 
