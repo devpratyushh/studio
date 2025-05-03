@@ -102,7 +102,7 @@
 
 /* Floating Bubble Style */
 .floating-bubble {
-  @apply absolute rounded-full;
+  @apply fixed rounded-full; /* Changed from absolute to fixed */
   width: 150vmax; /* Large size */
   height: 150vmax; /* Large size */
   left: 50%; /* Center horizontally initially */

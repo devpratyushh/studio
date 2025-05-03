@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn(
         inter.variable,
-        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8 relative" // Removed gradient animation class, added relative positioning
+        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8 relative" // Removed overflow-x-hidden
         )}>
         {/* Add the floating bubble element */}
         <div className="floating-bubble"></div>
