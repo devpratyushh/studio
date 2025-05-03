@@ -1,7 +1,7 @@
 
 'use client'; // Required for useState and useEffect
 
-import React from 'react';
+import React, { useCallback } from 'react';
 import Image from 'next/image';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button'; // Use new component
 import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe } from 'lucide-react'; // Use specific icons
@@ -31,38 +31,53 @@ export default function Home() {
   const profileName = "Pratyush Mishra";
   const profileBio = "Content Creator | Developer";
 
-  // Links based on the image
-  const links: ImageLinkItem[] = [
+  // Function to update the bubble gradient CSS variable
+  const setBubbleGradient = useCallback((gradientVarName: string) => {
+    document.documentElement.style.setProperty('--bubble-gradient-current', `var(${gradientVarName})`);
+  }, []);
+
+  // Function to reset the bubble gradient to default
+  const resetBubbleGradient = useCallback(() => {
+    document.documentElement.style.setProperty('--bubble-gradient-current', 'var(--gradient-default)');
+  }, []);
+
+  // Links based on the image - Add gradientVarName to each link
+  const links: (ImageLinkItem & { gradientVarName: string })[] = [
     {
       href: 'https://www.youtube.com/@devpratyush', // Assuming this is the correct YouTube link
       label: 'YouTube',
       description: 'Coz Cinema',
       icon: <Youtube className="h-6 w-6 text-red-500" />,
       isFeatured: true,
+      gradientVarName: '--gradient-youtube',
     },
     {
       href: 'https://unsplash.com/@devpratyush',
       label: 'Unsplash',
       description: 'High-quality images.',
       icon: <UnsplashIcon />, // Use custom Unsplash icon
+      gradientVarName: '--gradient-unsplash',
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/', // Assuming dev instagram
       label: 'Instagram',
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 text-[#E1306C]" />, // Style Instagram icon color
+      gradientVarName: '--gradient-instagram',
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
       label: 'Wallpapers',
       description: 'Sundar photu',
       icon: <Wallpaper className="h-6 w-6 text-purple-500" />, // Example color
+      gradientVarName: '--gradient-wallpapers',
     },
     {
       href: 'https://devpratyush.in.net/', // Assuming personal site is the portfolio
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 text-blue-500" />, // Example color
+      gradientVarName: '--gradient-portfolio',
     },
   ];
 
@@ -97,6 +112,9 @@ export default function Home() {
             description={link.description}
             icon={link.icon}
             isFeatured={link.isFeatured}
+            // Add hover handlers
+            onMouseEnter={() => setBubbleGradient(link.gradientVarName)}
+            onMouseLeave={resetBubbleGradient}
           />
         ))}
       </div>

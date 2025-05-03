@@ -47,6 +47,17 @@
     --neon-x: #ffffff;       /* White for X/Twitter */
     --neon-devto: #ffffff;     /* White for Dev.to */
     --neon-instagram: #E1306C; /* Instagram Gradient Pinkish */
+
+    /* Bubble Gradients */
+    --gradient-default: linear-gradient(135deg, hsl(10, 95%, 80%), hsl(25, 90%, 75%), hsl(40, 100%, 70%));
+    --gradient-youtube: linear-gradient(135deg, hsl(0, 95%, 70%), hsl(10, 90%, 65%), hsl(20, 100%, 60%)); /* Red/Orange */
+    --gradient-unsplash: linear-gradient(135deg, hsl(180, 60%, 70%), hsl(190, 70%, 65%), hsl(200, 80%, 60%)); /* Teal/Blue */
+    --gradient-instagram: linear-gradient(135deg, hsl(300, 80%, 70%), hsl(330, 90%, 65%), hsl(0, 90%, 70%)); /* Purple/Pink/Red */
+    --gradient-wallpapers: linear-gradient(135deg, hsl(240, 80%, 75%), hsl(260, 90%, 70%), hsl(280, 100%, 65%)); /* Blue/Purple */
+    --gradient-portfolio: linear-gradient(135deg, hsl(40, 90%, 70%), hsl(50, 100%, 65%), hsl(60, 100%, 60%)); /* Orange/Yellow */
+
+    /* Current Bubble Gradient - updated by JS */
+    --bubble-gradient-current: var(--gradient-default);
   }
 
   .dark {
@@ -85,6 +96,16 @@
     --neon-x: #000000; /* Black for X on dark */
     --neon-devto: #000000; /* Black for Dev.to on dark */
     --neon-instagram: #E1306C;
+
+    /* Dark Mode Bubble Gradients (Example: Darker/Desaturated) */
+    --gradient-default: linear-gradient(135deg, hsl(10, 30%, 20%), hsl(25, 25%, 18%), hsl(40, 35%, 15%));
+    --gradient-youtube: linear-gradient(135deg, hsl(0, 40%, 25%), hsl(10, 35%, 22%), hsl(20, 45%, 20%));
+    --gradient-unsplash: linear-gradient(135deg, hsl(180, 20%, 20%), hsl(190, 25%, 18%), hsl(200, 30%, 15%));
+    --gradient-instagram: linear-gradient(135deg, hsl(300, 25%, 20%), hsl(330, 30%, 18%), hsl(0, 30%, 20%));
+    --gradient-wallpapers: linear-gradient(135deg, hsl(240, 25%, 22%), hsl(260, 30%, 20%), hsl(280, 35%, 18%));
+    --gradient-portfolio: linear-gradient(135deg, hsl(40, 30%, 20%), hsl(50, 35%, 18%), hsl(60, 35%, 15%));
+
+    --bubble-gradient-current: var(--gradient-default);
   }
 }
 
@@ -107,9 +128,11 @@
   height: 150vmax; /* Large size */
   left: 50%; /* Center horizontally initially */
   top: 50%; /* Center vertically initially */
-  /* transform: translate(-50%, -50%); /* Adjusted in animation */
-  background: linear-gradient(135deg, hsl(10, 95%, 80%), hsl(25, 90%, 75%), hsl(40, 100%, 70%));
+  /* Use the current gradient variable */
+  background: var(--bubble-gradient-current);
   background-size: 200% 200%;
+  /* Add transition for smooth gradient change */
+  transition: background 0.8s ease-in-out;
   animation: floatBubble 12s ease infinite alternate, moveBubble 20s linear infinite alternate; /* Faster animations */
   filter: blur(120px); /* Strong blur */
   opacity: 0.7; /* Adjust opacity */
@@ -117,7 +140,7 @@
 }
 
 
-/* Keyframes for bubble gradient shift */
+/* Keyframes for bubble gradient shift (within the applied gradient) */
 @keyframes floatBubble {
 	0% { background-position: 0% 50%; }
 	50% { background-position: 100% 50%; }
@@ -146,7 +169,7 @@
   .glassy {
     /* Increased blur, more transparent background, subtle border */
     @apply relative overflow-hidden; /* Needed for shine effect */
-    @apply bg-background/20 backdrop-blur-3xl border border-white/5 rounded-2xl shadow-2xl dark:bg-card/20 dark:border-black/5;
+    @apply bg-card/10 backdrop-blur-[50px] border border-white/5 rounded-2xl shadow-2xl dark:bg-card/10 dark:border-black/5; /* Extreme glassiness */
     @apply transition-all duration-300; /* Add transition for smoothness */
   }
 
@@ -154,7 +177,7 @@
   .glassy::before {
     content: '';
     @apply absolute inset-0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.2) 50%, transparent 75%);
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%); /* Slightly brighter shine */
     background-size: 200% 100%;
     opacity: 0; /* Start hidden */
     transform: translateX(-100%) skewX(-20deg); /* Start off-screen left and skewed */
@@ -164,13 +187,13 @@
   }
 
   .glassy:hover::before {
-    animation: shine 1.5s ease-out; /* Play animation on hover */
+    animation: shine 1.2s ease-out; /* Slightly faster shine */
   }
 
 
    .glassy-link-button {
      /* Style for the link buttons inside the main container */
-    @apply bg-background/30 backdrop-blur-xl border border-white/10 rounded-xl shadow-md hover:bg-background/50 transition-colors duration-200 dark:bg-secondary/30 dark:border-white/10 dark:hover:bg-secondary/50;
+    @apply bg-background/15 backdrop-blur-[40px] border border-white/10 rounded-xl shadow-md hover:bg-background/25 transition-colors duration-200 dark:bg-secondary/15 dark:border-white/10 dark:hover:bg-secondary/25; /* More glassy */
     @apply flex items-center p-4 w-full space-x-4; /* Added flex properties */
   }
   .glassy-hover-target {

@@ -10,9 +10,19 @@ export interface ImageLinkItem {
   description: string;
   icon?: React.ReactNode;
   isFeatured?: boolean;
+  onMouseEnter?: React.MouseEventHandler<HTMLAnchorElement>; // Add hover handlers
+  onMouseLeave?: React.MouseEventHandler<HTMLAnchorElement>; // Add hover handlers
 }
 
-export function ImageLinkButton({ href, label, description, icon, isFeatured }: ImageLinkItem) {
+export function ImageLinkButton({
+  href,
+  label,
+  description,
+  icon,
+  isFeatured,
+  onMouseEnter,
+  onMouseLeave
+}: ImageLinkItem) {
   return (
     <Link
       href={href}
@@ -23,6 +33,8 @@ export function ImageLinkButton({ href, label, description, icon, isFeatured }: 
         "hover:scale-[1.02] transform transition-transform duration-200", // Subtle scale effect
         "text-left" // Ensure text aligns left
       )}
+      onMouseEnter={onMouseEnter} // Pass hover handlers
+      onMouseLeave={onMouseLeave} // Pass hover handlers
     >
       {/* Icon */}
       {icon && <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center"> {/* Removed icon background */}
