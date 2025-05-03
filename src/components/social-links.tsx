@@ -1,8 +1,9 @@
+
 'use client';
 
 import React from 'react';
 import Link from 'next/link';
-import { Github, Linkedin, Twitter, Instagram, Youtube, Mail, Link as LinkIcon, Code, Camera, Clapperboard, Send, Book } from 'lucide-react'; // Add more icons as needed
+import { Github, Linkedin, Twitter, Instagram, Youtube, Mail, Link as LinkIcon, Code, Camera, Clapperboard, Send, Book } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -15,36 +16,42 @@ export interface SocialLink {
 
 interface SocialLinksProps {
   links: SocialLink[];
+  applyNeonEffect?: (platform: string) => boolean; // Optional function to decide neon effect
 }
 
 // Helper function to get the appropriate icon
 const getIcon = (platform: string): React.ReactNode => {
-  switch (platform.toLowerCase()) {
+  const lowerPlatform = platform.toLowerCase();
+  switch (lowerPlatform) {
     case 'github':
       return <Github className="h-5 w-5" />;
     case 'linkedin':
       return <Linkedin className="h-5 w-5" />;
     case 'twitter':
     case 'x':
+    case 'x (dev)': // Added specific X variants
+    case 'x (personal)':
       return <Twitter className="h-5 w-5" />; // Using Twitter icon for X
     case 'instagram':
+    case 'instagram (dev)': // Added specific Instagram variants
+    case 'instagram (personal)':
       return <Instagram className="h-5 w-5" />;
     case 'youtube':
       return <Youtube className="h-5 w-5" />;
     case 'email':
       return <Mail className="h-5 w-5" />;
     case 'dev.to':
-        return <Code className="h-5 w-5"/> // Placeholder
+        return <Code className="h-5 w-5"/>
     case 'unsplash':
-        return <Camera className="h-5 w-5"/> // Placeholder
+        return <Camera className="h-5 w-5"/>
     case '500px':
-        return <Camera className="h-5 w-5"/> // Placeholder
+        return <Camera className="h-5 w-5"/>
     case 'letterboxd':
-        return <Clapperboard className="h-5 w-5"/> // Placeholder
+        return <Clapperboard className="h-5 w-5"/>
     case 'telegram':
-        return <Send className="h-5 w-5" />; // Placeholder, Send icon might fit
+        return <Send className="h-5 w-5" />;
     case 'playbook':
-        return <Book className="h-5 w-5" />; // Placeholder
+        return <Book className="h-5 w-5" />;
     case 'reddit':
       // Inline SVG for Reddit as it's not in lucide-react
       return (
@@ -59,45 +66,51 @@ const getIcon = (platform: string): React.ReactNode => {
 
 // Mapping of URLs to platform names (adjust keys as needed based on your link structure)
 const platformMapping: { [key: string]: string } = {
-  'youtube.com': 'YouTube',
-  'instagram.com/dev.pratyushh': 'Instagram (Dev)', // Specific Instagram
-  'instagram.com/mishra.pratyush': 'Instagram (Personal)', // Specific Instagram
-  'unsplash.com': 'Unsplash',
-  '500px.com': '500px',
-  'playbook.com': 'Playbook',
-  'github.com': 'GitHub',
-  'linkedin.com': 'LinkedIn',
-  'dev.to': 'Dev.to',
-  'x.com/devpratyush1': 'X (Dev)', // Specific X/Twitter
-  'x.com/dev_pratyushh': 'X (Personal)', // Specific X/Twitter
-  'links.devpratyush.in.net': 'Links', // Linktree-like
-  'devpratyush.in.net': 'Website', // Personal site
-  'letterboxd.com': 'Letterboxd',
-  'reddit.com': 'Reddit',
-  't.me': 'Telegram',
+  'linkedin.com/in/devpratyush': 'LinkedIn', // Specific LinkedIn
+  'x.com/devpratyush1': 'X (Dev)', // Specific Dev X
+  'dev.to/devpratyush': 'Dev.to', // Specific Dev.to
+  'instagram.com/dev.pratyushh': 'Instagram (Dev)', // Specific Dev Insta
+
+  'github.com/devpratyushh': 'GitHub',
+  'youtube.com/@devpratyush': 'YouTube',
+  'unsplash.com/@devpratyush': 'Unsplash',
+  '500px.com/p/devpratyush': '500px',
+  'playbook.com/s/mishra/wallpapers': 'Playbook',
+  'links.devpratyush.in.net': 'Links',
+  'devpratyush.in.net': 'Website',
+  'instagram.com/mishra.pratyush': 'Instagram (Personal)', // Specific Personal Insta
+  'letterboxd.com/devpratyush': 'Letterboxd',
+  'x.com/dev_pratyushh': 'X (Personal)', // Specific Personal X
+  'reddit.com/user/devpratyushmishra': 'Reddit',
+  't.me/devpratyush': 'Telegram',
   'icloud.com': 'Email', // Treat email as a platform
 };
 
 // Function to determine platform from URL
 const getPlatformFromUrl = (url: string): string => {
     if (url.startsWith('mailto:')) {
-        return 'Email';
+        const emailDomain = url.split('@')[1];
+        return platformMapping[emailDomain] || 'Email';
     }
   try {
-    const hostname = new URL(url).hostname;
-    const path = new URL(url).pathname;
+     const normalizedUrl = url.replace(/^https?:\/\/(www\.)?/, ''); // Normalize URL
 
-    // Prioritize specific paths/subdomains if needed
+    // Prioritize specific full path matches
     for (const key in platformMapping) {
-        // Check for specific user handles first if they are part of the key
-      if (url.includes(key) && key.includes('/')) {
+      if (normalizedUrl.startsWith(key)) {
         return platformMapping[key];
       }
     }
-     // Then check general domains
+
+     // Fallback to hostname checking if no specific path matched
+     const hostname = new URL(url).hostname.replace(/^www\./, '');
      for (const key in platformMapping) {
          if (hostname.includes(key.split('/')[0])) { // Check domain part only
-            return platformMapping[key];
+             // Avoid overly broad matches (e.g., "x.com" matching "example.com")
+             // Check if the key domain is exactly the hostname or a subdomain
+             if (hostname === key.split('/')[0] || hostname.endsWith('.' + key.split('/')[0])) {
+                 return platformMapping[key];
+             }
          }
      }
 
@@ -109,10 +122,22 @@ const getPlatformFromUrl = (url: string): string => {
 };
 
 
-export function SocialLinks({ links }: SocialLinksProps) {
+export function SocialLinks({ links, applyNeonEffect = () => false }: SocialLinksProps) {
+
+  const getNeonClass = (platform: string) => {
+     if (!applyNeonEffect(platform)) return '';
+     const lowerPlatform = platform.toLowerCase();
+     switch(lowerPlatform) {
+        case 'linkedin': return 'neon-linkedin';
+        case 'x (dev)': return 'neon-x'; // Use a generic 'neon-x' or specific if needed
+        case 'dev.to': return 'neon-devto';
+        case 'instagram (dev)': return 'neon-instagram';
+        default: return '';
+     }
+  }
+
   return (
     <TooltipProvider>
-      {/* Added mt-2 for spacing below the name and mb-2 for spacing above the description */}
       <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 mt-2 mb-2">
         {links.map((link, index) => (
           <Tooltip key={index}>
@@ -123,7 +148,8 @@ export function SocialLinks({ links }: SocialLinksProps) {
                 rel="noopener noreferrer"
                 aria-label={`Link to ${link.platform}`}
                 className={cn(
-                  "text-muted-foreground hover:text-foreground transition-colors duration-200 p-2 rounded-full hover:bg-white/10" // Added padding and hover background
+                  "text-muted-foreground hover:text-foreground transition-colors duration-200 p-2 rounded-full hover:bg-white/10",
+                  getNeonClass(link.platform) // Apply neon class conditionally
                 )}
               >
                 {link.icon}
@@ -143,7 +169,8 @@ export function SocialLinks({ links }: SocialLinksProps) {
 export const createSocialLinks = (urls: string[]): SocialLink[] => {
   return urls.map(url => {
     const platform = getPlatformFromUrl(url);
-    const finalUrl = platform === 'Email' && !url.startsWith('mailto:') ? `mailto:${url}` : url;
+    // Ensure mailto: prefix for emails
+    const finalUrl = platform.toLowerCase() === 'email' && !url.startsWith('mailto:') ? `mailto:${url}` : url;
     return {
       platform: platform,
       url: finalUrl,
@@ -151,3 +178,5 @@ export const createSocialLinks = (urls: string[]): SocialLink[] => {
     };
   }).sort((a, b) => a.platform.localeCompare(b.platform)); // Optional: sort alphabetically
 };
+
+    
