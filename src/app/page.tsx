@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
     <svg
-      className="h-6 w-6 text-white neobrutalist-icon"
+      className="h-6 w-6 text-black neobrutalist-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -91,19 +91,19 @@ export default function Home() {
       href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
       label: 'LinkedIn',
       icon: <Linkedin className="h-full w-full" />,
-      colorClass: 'text-linkedin',
+      colorClass: 'text-linkedin hover:drop-shadow-[0_0_5px_#0077b5]',
     },
     {
       href: 'https://www.snapchat.com/add/pratyushmishra',
       label: 'Snapchat',
       icon: <SnapchatIcon />,
-      colorClass: 'text-snapchat',
+      colorClass: 'text-snapchat hover:drop-shadow-[0_0_5px_#FFFC00]',
     },
     {
       href: 'mailto:dev.pratyush@gmail.com',
       label: 'Mail',
       icon: <Mail className="h-full w-full" />,
-      colorClass: 'text-gray-400',
+      colorClass: 'text-gray-400 hover:text-white hover:drop-shadow-[0_0_5px_#ffffff]',
     }
   ]
 
@@ -124,7 +124,7 @@ export default function Home() {
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
         <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
-        <div className="flex space-x-3 pt-2">
+        <div className="flex space-x-4 pt-2">
           {socialLinks.map((link) => (
              <Link
               key={link.label}
@@ -132,7 +132,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.label}
-              className={cn("w-8 h-8 flex items-center justify-center transition-transform hover:scale-125 p-1", link.colorClass, "hover:brightness-125")}
+              className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
             >
               <div className="w-full h-full">
                 {link.icon}
@@ -155,6 +155,20 @@ export default function Home() {
             colorClass={link.colorClass}
           />
         ))}
+      </div>
+      
+      {/* YouTube Embed */}
+      <div className="hidden md:block pt-4">
+        <iframe
+          width="100%"
+          height="315"
+          src="https://www.youtube.com/embed/videoseries?list=UUi-d38-s33u1F2i_pW_e_5Q"
+          title="YouTube video player"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="rounded-lg border-2 border-border"
+        ></iframe>
       </div>
     </div>
   );
