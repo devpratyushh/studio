@@ -156,7 +156,7 @@ export default function Home() {
       
       {/* Right Section: Main Profile Card */}
       <div className="w-full p-8 md:p-0 flex flex-col h-full overflow-y-auto">
-        <div className="space-y-6 flex-grow">
+        <div className="space-y-6 flex-grow pr-4">
           {/* Profile Section */}
           <div className="neobrutalist-card p-6">
               <div className="flex flex-col items-center text-center space-y-3">
@@ -221,5 +221,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
