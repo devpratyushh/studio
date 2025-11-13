@@ -123,7 +123,7 @@
 /* Neobrutalism Styles */
 @layer utilities {
   .neobrutalist-card {
-    @apply bg-card border-2 rounded-2xl;
+    @apply bg-card/70 border-2 rounded-2xl backdrop-blur-sm;
     box-shadow: 6px 6px 0px 0px hsl(var(--border));
     transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
   }
