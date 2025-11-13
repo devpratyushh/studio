@@ -132,6 +132,10 @@
     box-shadow: 8px 8px 0px 0px hsl(var(--border));
   }
 
+  .bio-card {
+    @apply bg-card/40;
+  }
+
   .neobrutalist-button {
     @apply border-2 rounded-xl flex items-center p-4 w-full space-x-4 transition-all duration-200;
     box-shadow: 4px 4px 0px 0px hsl(var(--border));
