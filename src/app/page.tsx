@@ -44,6 +44,7 @@ const SnapchatIcon = () => (
 
 export default function Home() {
   const [activeIframe, setActiveIframe] = React.useState<string | null>('YouTube');
+  const [lastHovered, setLastHovered] = React.useState<string>('YouTube');
   
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
@@ -74,7 +75,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'about:blank'
+      embedUrl: 'https://snapwidget.com/embed/1072553'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
@@ -116,7 +117,8 @@ export default function Home() {
   ]
   
   const IframeContent = () => {
-    const activeLink = links.find(link => link.label === activeIframe);
+    const activeLabel = activeIframe || lastHovered;
+    const activeLink = links.find(link => link.label === activeLabel);
     const url = activeLink ? activeLink.embedUrl : links.find(link => link.label === 'YouTube')?.embedUrl;
 
     return (
@@ -135,15 +137,20 @@ export default function Home() {
     );
   };
 
+  const handleMouseEnter = (label: string) => {
+    setActiveIframe(label);
+    setLastHovered(label);
+  };
+
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] p-4">
+    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-7xl h-full md:h-auto md:max-h-[90vh] p-4">
       {/* Left Section: Image */}
-       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden p-4 space-y-4 neobrutalist-card">
+       <div className="relative hidden md:flex flex-col w-full h-full max-h-[90vh] rounded-2xl overflow-hidden neobrutalist-card p-4 space-y-4">
           <div className="flex-grow w-full rounded-2xl overflow-hidden h-full">
             <IframeContent />
           </div>
-          {activeIframe === 'YouTube' && (
+          {(activeIframe === 'YouTube' || lastHovered === 'YouTube' && !activeIframe) && (
             <div className="flex items-center justify-between p-2 flex-shrink-0">
                 <p className="font-bold text-lg">My latest work</p>
                 <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
@@ -159,7 +166,7 @@ export default function Home() {
       <div className="w-full p-8 flex flex-col h-full overflow-y-auto">
         <div className="space-y-6 flex-grow pr-4">
           {/* Profile Section */}
-          <div className="neobrutalist-card p-6">
+          <div className="neobrutalist-card p-8">
               <div className="flex flex-col items-center text-center space-y-3">
               <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-[6px_6px_0px_0px_hsl(var(--border))]">
                   <Image
@@ -198,7 +205,8 @@ export default function Home() {
               <div
                   key={link.label}
                   className="relative"
-                  onMouseEnter={() => setActiveIframe(link.label)}
+                  onMouseEnter={() => handleMouseEnter(link.label)}
+                  onMouseLeave={() => setActiveIframe(null)}
                 >
                   <ImageLinkButton
                     key={index}
@@ -210,7 +218,7 @@ export default function Home() {
                     colorClass={link.colorClass}
                     isActive={activeIframe === link.label}
                   />
-                  {activeIframe === link.label && (
+                  {(activeIframe === link.label || (lastHovered === link.label && !activeIframe)) && (
                     <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
                   )}
               </div>
@@ -221,5 +229,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
