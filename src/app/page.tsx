@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
 import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
@@ -42,7 +43,7 @@ const SnapchatIcon = () => (
 
 
 export default function Home() {
-  const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
+  const [activeIframe, setActiveIframe] = React.useState<string | null>('YouTube');
   
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
@@ -113,7 +114,7 @@ export default function Home() {
     if (activeIframe === 'YouTube') {
       return (
         <iframe
-          src="https://www.youtube.com/embed/videoseries?list=UUFp5yr8nmLus0Ai8psrmBfHZF9_foesJ0"
+          src="https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0"
           width="100%"
           height="100%"
           frameBorder="0"
@@ -151,14 +152,24 @@ export default function Home() {
 
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start w-full max-w-6xl md:h-screen bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
+    <div className="md:grid md:grid-cols-2 md:items-start w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl md:overflow-hidden">
       {/* Left Section: Image */}
-       <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300">
-          <IframeContent />
+       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300 p-4 space-y-4">
+          <div className="flex-grow rounded-2xl overflow-hidden">
+            <IframeContent />
+          </div>
+          <div className="flex items-center justify-between p-2">
+              <p className="font-bold text-lg">My latest work</p>
+              <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
+                <Link href="https://www.youtube.com/@devpratyush?sub_confirmation=1" target="_blank">
+                  Subscribe
+                </Link>
+              </Button>
+          </div>
         </div>
       
       {/* Right Section: Main Profile Card */}
-      <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center">
+      <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center overflow-y-auto h-full">
 
         {/* Profile Section */}
         <div className="flex flex-col items-center text-center space-y-3">
@@ -199,7 +210,7 @@ export default function Home() {
                 key={link.label}
                 className="relative"
                 onMouseEnter={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(link.label)}
-                onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(null)}
+                onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe('YouTube')}
               >
                 <ImageLinkButton
                   key={index}
@@ -209,6 +220,7 @@ export default function Home() {
                   icon={link.icon}
                   isFeatured={link.isFeatured}
                   colorClass={link.colorClass}
+                  isActive={activeIframe === link.label}
                 />
                 {activeIframe === link.label && (
                    <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
@@ -221,5 +233,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

@@ -11,6 +11,7 @@ export interface ImageLinkItem {
   icon?: React.ReactNode;
   isFeatured?: boolean;
   colorClass?: string;
+  isActive?: boolean;
 }
 
 export function ImageLinkButton({
@@ -19,7 +20,8 @@ export function ImageLinkButton({
   description,
   icon,
   isFeatured,
-  colorClass
+  colorClass,
+  isActive
 }: ImageLinkItem) {
   const isUnsplash = label === 'Unsplash';
   const descriptionColor = isUnsplash ? 'text-gray-400' : 'text-gray-200';
@@ -33,7 +35,8 @@ export function ImageLinkButton({
       className={cn(
         "neobrutalist-button relative text-left",
         colorClass,
-        isUnsplash && "unsplash-shadow"
+        isUnsplash && "unsplash-shadow",
+        isActive && "ring-2 ring-offset-2 ring-offset-background ring-border"
       )}
     >
       {/* Icon */}

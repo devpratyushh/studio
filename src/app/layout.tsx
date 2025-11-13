@@ -27,7 +27,7 @@ export default function RootLayout({
         inter.variable,
         "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8"
         )}>
-        <main className="flex-grow w-full flex items-center justify-center z-10">
+        <main className="flex-grow w-full flex items-center justify-center z-10 h-full">
           {children}
         </main>
         <Toaster />
