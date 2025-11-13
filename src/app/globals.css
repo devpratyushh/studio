@@ -6,10 +6,10 @@
 @layer base {
   :root {
     /* Neobrutalist Theme - High Contrast & Colorful */
-    --background: 240 10% 95%; /* Off-white */
+    --background: 45 95% 55%; /* Bright Yellow */
     --foreground: 0 0% 10%;   /* Near-black */
 
-    --card: 240 10% 95%; /* Same as background */
+    --card: 240 10% 95%; /* Off-white */
     --card-foreground: 0 0% 10%;
 
     --popover: 240 10% 95%;
@@ -39,8 +39,8 @@
 
   .dark {
     /* Dark Neobrutalist Theme */
-    --background: 240 10% 10%; /* Near-black */
-    --foreground: 0 0% 95%; /* Off-white */
+    --background: 45 95% 55%; /* Bright Yellow */
+    --foreground: 0 0% 10%; /* Near-black */
 
     --card: 240 10% 10%;
     --card-foreground: 0 0% 95%;
@@ -82,12 +82,6 @@
   90% { transform:translate(-10%, 10%) }
 }
 
-@keyframes gradient-animation {
-  0% { background-position: 0% 50% }
-  50% { background-position: 100% 50% }
-  100% { background-position: 0% 50% }
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -96,15 +90,6 @@
     @apply bg-background text-foreground;
     font-family: 'Inter', sans-serif;
     background-color: hsl(var(--background));
-    background-size: 300% 300%;
-    background-image: linear-gradient(
-      -45deg,
-      hsl(35 95% 55% / 0.5), /* Warmer Orange */
-      hsl(50 95% 55% / 0.5), /* Warmer Yellow */
-      hsl(10 95% 55% / 0.5), /* Warmer Red */
-      hsl(var(--background))
-    );
-    animation: gradient-animation 10s ease infinite;
   }
   body::before {
     content: "";
