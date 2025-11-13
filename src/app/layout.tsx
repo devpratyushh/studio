@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn(
         inter.variable,
-        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8"
+        "font-sans antialiased min-h-screen flex flex-col items-center justify-center p-8"
         )}>
         <main className="flex-grow w-full flex items-center justify-center z-10 h-full">
           {children}
@@ -35,3 +35,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    

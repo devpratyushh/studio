@@ -74,7 +74,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://www.instagram.com/p/C2-Q2_yP8_w/embed'
+      embedUrl: 'https://www.instagram.com/p/C2-Q2_yP8_w/embed/'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
@@ -136,10 +136,10 @@ export default function Home() {
 
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
+    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh]">
       {/* Left Section: Image */}
        <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden p-4 space-y-4 neobrutalist-card">
-          <div className="flex-grow w-full rounded-2xl overflow-hidden">
+          <div className="flex-grow w-full rounded-2xl overflow-hidden h-full">
             <IframeContent />
           </div>
           {activeIframe === 'YouTube' && (
@@ -155,12 +155,12 @@ export default function Home() {
         </div>
       
       {/* Right Section: Main Profile Card */}
-      <div className="w-full p-8 md:p-0 flex flex-col h-full overflow-y-auto">
+      <div className="w-full p-8 flex flex-col h-full overflow-y-auto">
         <div className="space-y-6 flex-grow pr-4">
           {/* Profile Section */}
           <div className="neobrutalist-card p-6">
               <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-[6px_6px_0px_0px_hsl(var(--border))] animate-pulse-slow">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-[6px_6px_0px_0px_hsl(var(--border))]">
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
@@ -198,7 +198,6 @@ export default function Home() {
                   key={link.label}
                   className="relative"
                   onMouseEnter={() => setActiveIframe(link.label)}
-                  onMouseLeave={() => setActiveIframe('YouTube')}
                 >
                   <ImageLinkButton
                     key={index}
@@ -221,3 +220,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
