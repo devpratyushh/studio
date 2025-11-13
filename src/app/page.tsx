@@ -76,7 +76,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://snapwidget.com/embed/1072554',
+      embedUrl: 'https://www.instagram.com/dev.pratyushh/',
       gradient: '--instagram-gradient'
     },
     {
@@ -145,24 +145,11 @@ export default function Home() {
       );
     }
     
-    if (!url || activeLabel === 'Instagram' && activeLink?.embedUrl?.includes('snapwidget')) {
-      const snapwidgetUrl = activeLink?.embedUrl;
-       return (
-          <iframe
-            key={snapwidgetUrl}
-            src={snapwidgetUrl}
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            scrolling="no"
-            allowtransparency="true"
-            className="snapwidget-widget"
-          ></iframe>
-        );
-    }
-    
-    if (activeLabel === 'Instagram' || activeLabel === 'Unsplash') {
+    // Fallback for links that might block embedding
+    if (activeLabel === 'Instagram') {
+      if (!url) {
         return <div className="w-full h-full bg-background" />;
+      }
     }
 
     return (
@@ -284,5 +271,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
