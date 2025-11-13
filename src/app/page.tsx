@@ -168,7 +168,7 @@ export default function Home() {
           {/* Profile Section */}
           <div className="neobrutalist-card bio-card p-8">
               <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-[2.5rem] overflow-hidden border-4 border-border shadow-[6px_6px_0px_0px_hsl(var(--border))]">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-[2.5rem] overflow-hidden shadow-[6px_6px_0px_0px_hsl(var(--border))]">
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
@@ -229,3 +229,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
