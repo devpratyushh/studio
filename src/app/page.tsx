@@ -138,7 +138,7 @@ export default function Home() {
               rel="noopener noreferrer"
               aria-label={link.label}
               className={cn(
-                "neobrutalist-button !p-0 !w-8 !h-8 !rounded-full flex items-center justify-center text-white",
+                "w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform hover:scale-110",
                 link.colorClass
               )}
             >

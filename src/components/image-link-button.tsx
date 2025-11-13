@@ -36,12 +36,12 @@ export function ImageLinkButton({
       )}
     >
       {/* Icon */}
-      {icon && <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center">
+      {icon && <div className={cn("flex-shrink-0 w-8 h-8 flex items-center justify-center", isUnsplash && "neobrutalist-icon-unsplash")}>
                 {icon}
               </div>}
 
       {/* Text Content */}
-      <div className={cn("flex-grow", isUnsplash && "neobrutalist-icon-unsplash")}>
+      <div className={cn("flex-grow")}>
         <p className={cn("font-bold text-lg", labelColor)}>{label}</p>
         <p className={cn("text-sm", descriptionColor)}>{description}</p>
       </div>
