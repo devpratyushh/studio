@@ -177,7 +177,7 @@ export default function Home() {
     setActiveIframe(null);
     timeoutRef.current = setTimeout(() => {
       setGradient(null);
-    }, 500); 
+    }, 1500); 
   };
 
 
