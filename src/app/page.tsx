@@ -139,7 +139,7 @@ export default function Home() {
     <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
       {/* Left Section: Image */}
        <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden p-4 space-y-4 neobrutalist-card">
-          <div className="aspect-video w-full rounded-2xl overflow-hidden">
+          <div className="flex-grow w-full rounded-2xl overflow-hidden">
             <IframeContent />
           </div>
           {activeIframe === 'YouTube' && (
@@ -160,7 +160,7 @@ export default function Home() {
           {/* Profile Section */}
           <div className="neobrutalist-card p-6">
               <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-[6px_6px_0px_0px_hsl(var(--border))] animate-pulse-slow">
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
