@@ -5,107 +5,67 @@
 
 @layer base {
   :root {
-    /* Peach/Orange Theme based on the image - Adjusted for more vibrancy */
-    --background: 18 100% 97%; /* Light Peach */
-    --foreground: 15 60% 15%; /* Dark Brown/Black */
+    /* Neobrutalist Theme - High Contrast */
+    --background: 240 10% 95%; /* Off-white */
+    --foreground: 0 0% 10%;   /* Near-black */
 
-    --card: 18 100% 90%; /* Slightly darker Peach for cards/elements */
-    --card-foreground: 15 60% 15%;
+    --card: 240 10% 95%; /* Same as background */
+    --card-foreground: 0 0% 10%;
 
-    --popover: 18 100% 97%; /* Light Peach for popovers */
-    --popover-foreground: 15 60% 15%;
+    --popover: 240 10% 95%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 15 85% 55%; /* Main Orange/Peach */
+    --primary: 345 95% 55%; /* Bright Pink/Red */
     --primary-foreground: 0 0% 100%; /* White */
 
-    --secondary: 18 100% 90%; /* Lighter Peach */
-    --secondary-foreground: 15 60% 25%;
+    --secondary: 45 95% 55%; /* Bright Yellow */
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 18 100% 92%; /* Muted Peach */
-    --muted-foreground: 15 30% 40%; /* Darker Muted Text */
+    --muted: 240 5% 85%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 15 90% 60%; /* Brighter Orange for Accent */
-    --accent-foreground: 0 0% 100%; /* White */
+    --accent: 190 95% 50%; /* Bright Cyan */
+    --accent-foreground: 0 0% 10%;
 
-    --destructive: 0 72% 51%; /* Red - Keep for potential errors */
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 15 30% 80%; /* Soft Peach Border */
-    --input: 18 100% 94%; /* Light Input Background */
-    --ring: 15 85% 55%; /* Orange Ring */
+    --border: 0 0% 10%; /* Solid black border */
+    --input: 0 0% 100%; /* White input */
+    --ring: 345 95% 55%;
 
-    --chart-1: 15 70% 50%;
-    --chart-2: 20 70% 55%;
-    --chart-3: 25 70% 60%;
-    --chart-4: 30 70% 65%;
-    --chart-5: 35 70% 70%;
-
-    --radius: 0.75rem; /* Slightly larger radius */
-
-    /* Neon Colors */
-    --neon-linkedin: #0A66C2; /* LinkedIn Blue */
-    --neon-x: #ffffff;       /* White for X/Twitter */
-    --neon-devto: #ffffff;     /* White for Dev.to */
-    --neon-instagram: #E1306C; /* Instagram Gradient Pinkish */
-
-    /* Bubble Gradients */
-    --gradient-default: linear-gradient(135deg, hsl(10, 95%, 80%), hsl(25, 90%, 75%), hsl(40, 100%, 70%));
-    --gradient-youtube: linear-gradient(135deg, hsl(0, 95%, 70%), hsl(10, 90%, 65%), hsl(20, 100%, 60%)); /* Red/Orange */
-    --gradient-unsplash: linear-gradient(135deg, hsl(180, 60%, 70%), hsl(190, 70%, 65%), hsl(200, 80%, 60%)); /* Teal/Blue */
-    --gradient-instagram: linear-gradient(135deg, hsl(300, 80%, 70%), hsl(330, 90%, 65%), hsl(0, 90%, 70%)); /* Purple/Pink/Red */
-    --gradient-wallpapers: linear-gradient(135deg, hsl(240, 80%, 75%), hsl(260, 90%, 70%), hsl(280, 100%, 65%)); /* Blue/Purple */
-    --gradient-portfolio: linear-gradient(135deg, hsl(40, 90%, 70%), hsl(50, 100%, 65%), hsl(60, 100%, 60%)); /* Orange/Yellow */
-
-    /* Current Bubble Gradient - updated by JS */
-    --bubble-gradient-current: var(--gradient-default);
+    --radius: 0.5rem; /* Sharper corners */
   }
 
   .dark {
-    /* Define dark theme variables if needed, otherwise remove */
-     /* For now, keeping dark theme similar to light but inverted */
-    --background: 15 20% 10%; /* Dark Brown */
-    --foreground: 18 100% 95%; /* Light Peach/White */
+    /* Dark Neobrutalist Theme */
+    --background: 240 10% 10%; /* Near-black */
+    --foreground: 0 0% 95%; /* Off-white */
 
-    --card: 15 20% 15%; /* Darker Brown */
-    --card-foreground: 18 100% 95%;
+    --card: 240 10% 10%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 15 20% 10%;
-    --popover-foreground: 18 100% 95%;
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 15 85% 55%;
+    --primary: 345 95% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 15 20% 25%;
-    --secondary-foreground: 18 100% 90%;
+    --secondary: 45 95% 55%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 15 20% 20%;
-    --muted-foreground: 18 60% 70%;
+    --muted: 240 5% 20%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 15 90% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 190 95% 50%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 15 20% 30%;
-    --input: 15 20% 20%;
-    --ring: 15 85% 55%;
-
-    /* Neon colors might need adjustment for dark mode visibility */
-    --neon-linkedin: #0A66C2;
-    --neon-x: #000000; /* Black for X on dark */
-    --neon-devto: #000000; /* Black for Dev.to on dark */
-    --neon-instagram: #E1306C;
-
-    /* Dark Mode Bubble Gradients (Example: Darker/Desaturated) */
-    --gradient-default: linear-gradient(135deg, hsl(10, 30%, 20%), hsl(25, 25%, 18%), hsl(40, 35%, 15%));
-    --gradient-youtube: linear-gradient(135deg, hsl(0, 40%, 25%), hsl(10, 35%, 22%), hsl(20, 45%, 20%));
-    --gradient-unsplash: linear-gradient(135deg, hsl(180, 20%, 20%), hsl(190, 25%, 18%), hsl(200, 30%, 15%));
-    --gradient-instagram: linear-gradient(135deg, hsl(300, 25%, 20%), hsl(330, 30%, 18%), hsl(0, 30%, 20%));
-    --gradient-wallpapers: linear-gradient(135deg, hsl(240, 25%, 22%), hsl(260, 30%, 20%), hsl(280, 35%, 18%));
-    --gradient-portfolio: linear-gradient(135deg, hsl(40, 30%, 20%), hsl(50, 35%, 18%), hsl(60, 35%, 15%));
-
-    --bubble-gradient-current: var(--gradient-default);
+    --border: 0 0% 95%; /* White border */
+    --input: 240 10% 15%;
+    --ring: 345 95% 55%;
   }
 }
 
@@ -114,125 +74,41 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground; /* Set plain background */
-    font-family: 'Inter', sans-serif; /* Ensure Inter font is used if available */
-    @apply relative overflow-x-hidden; /* Needed for positioning the bubble, prevent horizontal scroll */
-     /* Default to light theme */
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
 }
 
-/* Floating Bubble Style */
-.floating-bubble {
-  @apply fixed rounded-full;
-  width: 100vmax;
-  height: 100vmax;
-  left: 50%;
-  top: 50%;
-  background: var(--bubble-gradient-current);
-  background-size: 200% 200%;
-  transition: background 0.8s ease-in-out;
-  animation: floatBubble 15s ease infinite alternate, moveBubble 25s linear infinite alternate;
-  filter: blur(120px); /* Increased blur */
-  opacity: 0.6; /* Slightly reduced opacity */
-  z-index: -1;
-  will-change: transform, background-position;
-}
-
-
-/* Keyframes for bubble gradient shift (within the applied gradient) */
-@keyframes floatBubble {
-	0% { background-position: 0% 50%; }
-	50% { background-position: 100% 50%; }
-	100% { background-position: 0% 50%; }
-}
-
-/* Keyframes for bubble movement */
-@keyframes moveBubble {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  25% { transform: translate(-60%, -40%) rotate(45deg); }
-  50% { transform: translate(-40%, -60%) rotate(90deg); }
-  75% { transform: translate(-55%, -45%) rotate(135deg); }
-  100% { transform: translate(-50%, -50%) rotate(180deg); }
-}
-
-/* Keyframes for shine effect */
-@keyframes shine {
-  from { transform: translateX(-100%) skewX(-20deg); opacity: 0.1; }
-  50% { opacity: 0.3; }
-  to { transform: translateX(100%) skewX(-20deg); opacity: 0.1; }
-}
-
-
-/* Utility for glassy effect - adjusted for peach theme */
+/* Neobrutalism Styles */
 @layer utilities {
-  .glassy {
-    /* Increased blur, more transparent background, subtle border */
-    @apply relative overflow-hidden; /* Needed for shine effect */
-    @apply bg-card/10 backdrop-blur-[60px] border border-white/5 rounded-3xl shadow-2xl dark:bg-card/10 dark:border-black/5; /* Extreme glassiness and more rounded */
-    @apply transition-all duration-300; /* Add transition for smoothness */
+  .neobrutalist-card {
+    @apply bg-card border-2 rounded-2xl;
+    box-shadow: 6px 6px 0px 0px hsl(var(--border));
+    transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+  }
+  .neobrutalist-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px 0px hsl(var(--border));
   }
 
-  /* Shine effect pseudo-element */
-  .glassy::before {
-    content: '';
-    @apply absolute inset-0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%); /* Slightly brighter shine */
-    background-size: 200% 100%;
-    opacity: 0; /* Start hidden */
-    transform: translateX(-100%) skewX(-20deg); /* Start off-screen left and skewed */
-    transition: none; /* Animation handles the timing */
-    z-index: 1; /* Above background, below content */
-    pointer-events: none; /* Don't interfere with clicks */
+  .neobrutalist-button {
+    @apply bg-background border-2 rounded-xl flex items-center p-4 w-full space-x-4 transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px hsl(var(--border));
+  }
+  .neobrutalist-button:hover {
+    @apply bg-secondary;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px hsl(var(--border));
+  }
+  .neobrutalist-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px hsl(var(--border));
   }
 
-  .glassy:hover::before {
-    animation: shine 1.2s ease-out; /* Slightly faster shine */
+  .neobrutalist-icon {
+     @apply transition-transform duration-200;
   }
-
-
-   .glassy-link-button {
-     /* Style for the link buttons inside the main container */
-    @apply bg-background/15 backdrop-blur-[40px] border border-white/10 rounded-xl shadow-md hover:bg-background/25 transition-colors duration-200 dark:bg-secondary/15 dark:border-white/10 dark:hover:bg-secondary/25; /* More glassy */
-    @apply flex items-center p-4 w-full space-x-4; /* Added flex properties */
-  }
-  .glassy-hover-target {
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-   /* Neon Effect Styles */
-  .neon-base {
-    @apply transition-all duration-300;
-    filter: drop-shadow(0 0 0.2rem var(--neon-color)) drop-shadow(0 0 0.5rem var(--neon-color));
-  }
-  .neon-base:hover {
-     filter: drop-shadow(0 0 0.5rem var(--neon-color)) drop-shadow(0 0 1rem var(--neon-color));
-     transform: scale(1.1); /* Optional: slight scale on hover */
-  }
-
-  .neon-linkedin {
-      @apply neon-base;
-      --neon-color: var(--neon-linkedin);
-      color: var(--neon-linkedin);
-  }
-  .neon-x {
-      @apply neon-base;
-      --neon-color: var(--neon-x);
-      color: var(--neon-x);
-      /* Dark mode adjustment for better visibility if needed */
-      .dark & { --neon-color: #ccc; color: #ccc; }
-  }
-   .neon-devto {
-      @apply neon-base;
-      --neon-color: var(--neon-devto);
-      color: var(--neon-devto);
-       /* Dark mode adjustment for better visibility if needed */
-       .dark & { --neon-color: #ccc; color: #ccc; }
-   }
-  .neon-instagram {
-      @apply neon-base;
-      --neon-color: var(--neon-instagram);
-      color: var(--neon-instagram);
+  .neobrutalist-button:hover .neobrutalist-icon {
+    transform: rotate(-10deg);
   }
 }
-
-    

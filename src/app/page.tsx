@@ -1,15 +1,15 @@
 
-'use client'; // Required for useState and useEffect
+'use client';
 
-import React, { useCallback } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button'; // Use new component
-import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe } from 'lucide-react'; // Use specific icons
+import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
+import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe } from 'lucide-react';
 
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
     <svg
-      className="h-6 w-6 text-foreground" // Adjust size and color as needed
+      className="h-6 w-6 text-foreground neobrutalist-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -27,68 +27,50 @@ const UnsplashIcon = () => (
 
 export default function Home() {
   // Profile Information
-  const profileImageUrl = "https://picsum.photos/seed/pratyushmishra/300/300"; // Using new seed
+  const profileImageUrl = "https://picsum.photos/seed/pratyushmishra/300/300";
   const profileName = "Pratyush Mishra";
   const profileBio = "Content Creator | Developer";
 
-  // Function to update the bubble gradient CSS variable
-  const setBubbleGradient = useCallback((gradientVarName: string) => {
-    document.documentElement.style.setProperty('--bubble-gradient-current', `var(${gradientVarName})`);
-  }, []);
-
-  // Function to reset the bubble gradient to default
-  const resetBubbleGradient = useCallback(() => {
-    document.documentElement.style.setProperty('--bubble-gradient-current', 'var(--gradient-default)');
-  }, []);
-
-  // Links based on the image - Add gradientVarName to each link
-  const links: (ImageLinkItem & { gradientVarName: string })[] = [
+  const links: ImageLinkItem[] = [
     {
-      href: 'https://www.youtube.com/@devpratyush', // Assuming this is the correct YouTube link
+      href: 'https://www.youtube.com/@devpratyush',
       label: 'YouTube',
       description: 'Coz Cinema',
-      icon: <Youtube className="h-6 w-6 text-red-500" />,
+      icon: <Youtube className="h-6 w-6 text-red-500 neobrutalist-icon" />,
       isFeatured: true,
-      gradientVarName: '--gradient-youtube',
     },
     {
       href: 'https://unsplash.com/@devpratyush',
       label: 'Unsplash',
       description: 'High-quality images.',
-      icon: <UnsplashIcon />, // Use custom Unsplash icon
-      gradientVarName: '--gradient-unsplash',
+      icon: <UnsplashIcon />,
     },
     {
-      href: 'https://www.instagram.com/dev.pratyushh/', // Assuming dev instagram
+      href: 'https://www.instagram.com/dev.pratyushh/',
       label: 'Instagram',
       description: 'Dopamine inducers.',
-      icon: <InstagramIcon className="h-6 w-6 text-[#E1306C]" />, // Style Instagram icon color
-      gradientVarName: '--gradient-instagram',
+      icon: <InstagramIcon className="h-6 w-6 text-[#E1306C] neobrutalist-icon" />,
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
       label: 'Wallpapers',
       description: 'Sundar photu',
-      icon: <Wallpaper className="h-6 w-6 text-purple-500" />, // Example color
-      gradientVarName: '--gradient-wallpapers',
+      icon: <Wallpaper className="h-6 w-6 text-purple-500 neobrutalist-icon" />,
     },
     {
-      href: 'https://devpratyush.in.net/', // Assuming personal site is the portfolio
+      href: 'https://devpratyush.in.net/',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
-      icon: <Globe className="h-6 w-6 text-blue-500" />, // Example color
-      gradientVarName: '--gradient-portfolio',
+      icon: <Globe className="h-6 w-6 text-blue-500 neobrutalist-icon" />,
     },
   ];
 
-  // Note: The "Total Visits: 0" part is not implemented as it requires backend logic.
-
   return (
-    <div className="glassy w-full max-w-md p-8 md:p-10 space-y-8"> {/* Single glassy container, max-width, more padding */}
+    <div className="neobrutalist-card w-full max-w-md p-8 md:p-10 space-y-8">
 
       {/* Profile Section */}
       <div className="flex flex-col items-center text-center space-y-3">
-        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-4 rounded-full overflow-hidden border-2 border-white/20 shadow-lg">
+        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-4 rounded-full overflow-hidden border-4 border-border shadow-lg">
           <Image
             src={profileImageUrl}
             alt={`Profile picture of ${profileName}`}
@@ -112,20 +94,9 @@ export default function Home() {
             description={link.description}
             icon={link.icon}
             isFeatured={link.isFeatured}
-            // Add hover handlers
-            onMouseEnter={() => setBubbleGradient(link.gradientVarName)}
-            onMouseLeave={resetBubbleGradient}
           />
         ))}
       </div>
-
-       {/* Placeholder for Total Visits - Hidden for now */}
-       {/* <div className="text-center text-xs text-muted-foreground mt-6">
-         Total Visits: 0
-       </div> */}
-
     </div>
   );
 }
-
-    

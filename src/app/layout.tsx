@@ -25,11 +25,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn(
         inter.variable,
-        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8 relative" // Removed overflow-x-hidden
+        "font-sans antialiased min-h-screen flex flex-col items-center justify-center px-4 py-8"
         )}>
-        {/* Add the floating bubble element */}
-        <div className="floating-bubble"></div>
-        <main className="flex-grow w-full flex items-center justify-center z-10"> {/* Ensure main content is above the bubble */}
+        <main className="flex-grow w-full flex items-center justify-center z-10">
           {children}
         </main>
         <Toaster />
