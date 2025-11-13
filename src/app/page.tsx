@@ -119,7 +119,7 @@ export default function Home() {
               height="100%"
               frameBorder="0"
               scrolling="no"
-              allowTransparency
+              allowtransparency="true"
               className="w-full h-full"
             ></iframe>
           ) : (
