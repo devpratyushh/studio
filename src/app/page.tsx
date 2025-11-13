@@ -91,19 +91,19 @@ export default function Home() {
       href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
       label: 'LinkedIn',
       icon: <Linkedin className="h-full w-full" />,
-      colorClass: 'bg-linkedin',
+      colorClass: 'text-linkedin',
     },
     {
       href: 'https://www.snapchat.com/add/pratyushmishra',
       label: 'Snapchat',
       icon: <SnapchatIcon />,
-      colorClass: 'bg-snapchat',
+      colorClass: 'text-snapchat',
     },
     {
       href: 'mailto:dev.pratyush@gmail.com',
       label: 'Mail',
       icon: <Mail className="h-full w-full" />,
-      colorClass: 'bg-gray-500',
+      colorClass: 'text-gray-400',
     }
   ]
 
@@ -132,9 +132,9 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.label}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform hover:scale-110 p-1.5"
+              className={cn("w-8 h-8 flex items-center justify-center transition-transform hover:scale-125 p-1", link.colorClass, "hover:brightness-125")}
             >
-              <div className={cn("w-full h-full", link.colorClass, 'rounded-md')}>
+              <div className="w-full h-full">
                 {link.icon}
               </div>
             </Link>

@@ -174,8 +174,9 @@
   .bg-instagram { background-color: hsla(342, 78%, 53%, 0.8); }
   .bg-wallpapers { background-color: hsla(270, 90%, 65%, 0.8); }
   .bg-portfolio { background-color: hsla(195, 100%, 50%, 0.8); }
-  .bg-linkedin { background-color: hsla(210, 100%, 40%, 0.8); }
-  .bg-snapchat { background-color: hsla(55, 100%, 50%, 0.8); }
+  
+  .text-linkedin { color: #0077b5; }
+  .text-snapchat { color: #FFFC00; }
 
 
   .neobrutalist-icon {
