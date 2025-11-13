@@ -108,12 +108,12 @@ export default function Home() {
   ]
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-center w-full max-w-6xl md:h-[80vh] md:max-h-[700px] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none neobrutalist-card md:border-none md:shadow-none md:rounded-none rounded-2xl">
+    <div className="md:grid md:grid-cols-2 md:items-center w-full max-w-6xl md:h-screen bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none neobrutalist-card md:border-none md:shadow-none md:rounded-none rounded-2xl">
       {/* Left Section: Image */}
-      <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden neobrutalist-card">
+      <div className="relative hidden md:block w-full h-full">
           <Image
-            src="https://picsum.photos/seed/campfire/800/1200"
-            alt="People around a fire pit"
+            src="https://picsum.photos/seed/firepit/800/1200"
+            alt="A group of people standing around a fire pit"
             layout="fill"
             objectFit="cover"
             priority
