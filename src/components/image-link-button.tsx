@@ -13,6 +13,7 @@ export interface ImageLinkItem {
   colorClass?: string;
   isActive?: boolean;
   embedUrl?: string;
+  gradient?: string;
 }
 
 export function ImageLinkButton({

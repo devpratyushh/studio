@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
@@ -27,23 +27,20 @@ const UnsplashIcon = () => (
     </svg>
   );
 
-// Inline SVG for Snapchat icon
-const SnapchatIcon = () => (
-  <svg
-    className="h-full w-full"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M12.01,2.5a9.51,9.51,0,0,0-7.33,12.3,7.5,7.5,0,0,1,1.86-1.63,5.4,5.4,0,0,0,1.2-2.1,1,1,0,0,0-1-.87h0a1,1,0,0,0-1,.87,5.4,5.4,0,0,0,1.2,2.1,7.5,7.5,0,0,1,1.86,1.63,9.51,9.51,0,0,0,14.66,0,7.5,7.5,0,0,1,1.86-1.63,5.4,5.4,0,0,0,1.2-2.1,1,1,0,0,0-1-.87h0a1,1,0,0,0-1,.87,5.4,5.4,0,0,0,1.2,2.1,7.5,7.5,0,0,1,1.86,1.63A9.51,9.51,0,0,0,12.01,2.5Z" />
-    <path d="M12.01,21.5a9.5,9.5,0,0,1-8-5,1,1,0,0,1,0-1.2,7.49,7.49,0,0,0,3-1.63,5.4,5.4,0,0,1,2.1-1.2,1,1,0,0,1,.87,1v0a1,1,0,0,1-.87,1,5.4,5.4,0,0,1-2.1,1.2,7.49,7.49,0,0,0-3,1.63,9.49,9.49,0,0,1,16,0,7.49,7.49,0,0,0-3-1.63,5.4,5.4,0,0,1-2.1-1.2,1,1,0,0,1-.87-1v0a1,1,0,0,1,.87-1,5.4,5.4,0,0,1,2.1,1.2,7.49,7.49,0,0,0,3,1.63,1,1,0,0,1,0,1.2A9.5,9.5,0,0,1,12.01,21.5Z" />
-    <path d="M10.13,12.52a2.38,2.38,0,0,0,3.76,0c.17-.23.3-.49.39-.76a.49.49,0,0,0-.47-.66h-3.6a.49.49,0,0,0-.47.66C9.83,12,9.96,12.29,10.13,12.52Z" />
-  </svg>
+// Inline SVG for Letterboxd icon
+const LetterboxdIcon = () => (
+    <svg 
+        className="h-full w-full" 
+        viewBox="0 0 24 24" 
+        fill="currentColor" 
+        xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.571 4H5.429a1.429 1.429 0 00-1.429 1.429V18.57a1.429 1.429 0 001.429 1.43h13.142a1.429 1.429 0 001.429-1.429V5.429A1.429 1.429 0 0018.571 4zM8.571 16.571a2.857 2.857 0 110-5.714 2.857 2.857 0 010 5.714zm3.858 0a2.857 2.857 0 110-5.714 2.857 2.857 0 010 5.714zm3.857 0a2.857 2.857 0 110-5.714 2.857 2.857 0 010 5.714z" />
+    </svg>
 );
 
 
 export default function Home() {
-  const [activeIframe, setActiveIframe] = React.useState<string | null>('YouTube');
+  const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
   const [lastHovered, setLastHovered] = React.useState<string>('YouTube');
   
   // Profile Information
@@ -59,7 +56,8 @@ export default function Home() {
       icon: <Youtube className="h-6 w-6 neobrutalist-icon" />,
       isFeatured: true,
       colorClass: 'bg-youtube',
-      embedUrl: 'https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0'
+      embedUrl: 'https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0',
+      gradient: '--youtube-gradient'
     },
     {
       href: 'https://unsplash.com/@devpratyush',
@@ -67,7 +65,8 @@ export default function Home() {
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
       colorClass: 'bg-unsplash',
-      embedUrl: 'about:blank'
+      embedUrl: 'https://picsum.photos/seed/picsum/1200/800',
+      gradient: '--unsplash-gradient'
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/',
@@ -75,7 +74,8 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://snapwidget.com/embed/1072553'
+      embedUrl: 'https://snapwidget.com/embed/1072553',
+      gradient: '--instagram-gradient'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
@@ -83,7 +83,8 @@ export default function Home() {
       description: 'Sundar photu',
       icon: <Wallpaper className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-wallpapers',
-      embedUrl: 'https://www.playbook.com/s/mishra/wallpapers'
+      embedUrl: 'https://www.playbook.com/s/mishra/wallpapers',
+      gradient: '--wallpapers-gradient'
     },
     {
       href: 'https://devpratyush.in.net/',
@@ -91,7 +92,8 @@ export default function Home() {
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-portfolio',
-      embedUrl: 'https://devpratyush.in.net/'
+      embedUrl: 'https://devpratyush.in.net/',
+      gradient: '--portfolio-gradient'
     },
   ];
 
@@ -103,23 +105,34 @@ export default function Home() {
       colorClass: 'text-linkedin hover:drop-shadow-[0_0_5px_#0077b5]',
     },
     {
-      href: 'https://www.snapchat.com/add/pratyushmishra',
-      label: 'Snapchat',
-      icon: <SnapchatIcon />,
-      colorClass: 'text-snapchat hover:drop-shadow-[0_0_5px_#FFFC00]',
+      href: 'https://letterboxd.com/pratyush/',
+      label: 'Letterboxd',
+      icon: <LetterboxdIcon />,
+      colorClass: 'text-[#00C030] hover:drop-shadow-[0_0_5px_#00C030]',
     },
     {
       href: 'mailto:dev.pratyush@gmail.com',
       label: 'Mail',
       icon: <Mail className="h-full w-full" />,
-      colorClass: 'text-gray-400 hover:text-white hover:drop-shadow-[0_0_5px_#ffffff]',
+      colorClass: 'text-red-500 hover:drop-shadow-[0_0_5px_#ef4444]',
     }
   ]
   
   const IframeContent = () => {
     const activeLabel = activeIframe || lastHovered;
     const activeLink = links.find(link => link.label === activeLabel);
-    const url = activeLink ? activeLink.embedUrl : links.find(link => link.label === 'YouTube')?.embedUrl;
+    let url = activeLink ? activeLink.embedUrl : links.find(link => link.label === 'YouTube')?.embedUrl;
+
+    if (activeLabel === 'Unsplash') {
+      return (
+        <Image
+          src={url || ''}
+          alt="Unsplash placeholder"
+          layout="fill"
+          objectFit="cover"
+        />
+      );
+    }
 
     return (
       <iframe
@@ -137,9 +150,17 @@ export default function Home() {
     );
   };
 
-  const handleMouseEnter = (label: string) => {
-    setActiveIframe(label);
-    setLastHovered(label);
+  const handleMouseEnter = (link: ImageLinkItem) => {
+    setActiveIframe(link.label);
+    setLastHovered(link.label);
+     if (link.gradient) {
+      document.body.style.setProperty('--active-gradient', `var(${link.gradient})`);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setActiveIframe(null);
+    document.body.style.removeProperty('--active-gradient');
   };
 
 
@@ -168,7 +189,7 @@ export default function Home() {
           {/* Profile Section */}
           <div className="neobrutalist-card bio-card p-8">
               <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-[2.5rem] overflow-hidden shadow-[6px_6px_0px_0px_hsl(var(--border))]">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-[2.5rem] overflow-hidden">
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
@@ -205,17 +226,11 @@ export default function Home() {
               <div
                   key={link.label}
                   className="relative"
-                  onMouseEnter={() => handleMouseEnter(link.label)}
-                  onMouseLeave={() => setActiveIframe(null)}
+                  onMouseEnter={() => handleMouseEnter(link)}
+                  onMouseLeave={handleMouseLeave}
                 >
                   <ImageLinkButton
-                    key={index}
-                    href={link.href}
-                    label={link.label}
-                    description={link.description}
-                    icon={link.icon}
-                    isFeatured={link.isFeatured}
-                    colorClass={link.colorClass}
+                    {...link}
                     isActive={activeIframe === link.label}
                   />
                   {(activeIframe === link.label || (lastHovered === link.label && !activeIframe)) && (
