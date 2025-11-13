@@ -12,6 +12,7 @@ export interface ImageLinkItem {
   isFeatured?: boolean;
   colorClass?: string;
   isActive?: boolean;
+  embedUrl?: string;
 }
 
 export function ImageLinkButton({

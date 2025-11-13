@@ -57,35 +57,40 @@ export default function Home() {
       description: 'Coz Cinema',
       icon: <Youtube className="h-6 w-6 neobrutalist-icon" />,
       isFeatured: true,
-      colorClass: 'bg-youtube'
+      colorClass: 'bg-youtube',
+      embedUrl: 'https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0'
     },
     {
       href: 'https://unsplash.com/@devpratyush',
       label: 'Unsplash',
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
-      colorClass: 'bg-unsplash'
+      colorClass: 'bg-unsplash',
+      embedUrl: 'https://unsplash.com/s/photos/pratyush-mishra'
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/',
       label: 'Instagram',
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
-      colorClass: 'bg-instagram'
+      colorClass: 'bg-instagram',
+      embedUrl: 'https://www.instagram.com/p/C2-Q2_yP8_w/embed'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
       label: 'Wallpapers',
       description: 'Sundar photu',
       icon: <Wallpaper className="h-6 w-6 neobrutalist-icon" />,
-      colorClass: 'bg-wallpapers'
+      colorClass: 'bg-wallpapers',
+      embedUrl: 'https://www.playbook.com/s/mishra/wallpapers'
     },
     {
       href: 'https://devpratyush.in.net/',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
-      colorClass: 'bg-portfolio'
+      colorClass: 'bg-portfolio',
+      embedUrl: 'https://devpratyush.in.net/'
     },
   ];
 
@@ -111,61 +116,42 @@ export default function Home() {
   ]
   
   const IframeContent = () => {
-    if (activeIframe === 'YouTube') {
-      return (
-        <iframe
-          src="https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0"
-          width="100%"
-          height="100%"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="w-full h-full"
-        ></iframe>
-      );
-    }
-    if (activeIframe === 'Instagram') {
-      return (
-        <iframe
-          src="https://www.instagram.com/p/C2-Q2_yP8_w/embed"
-          width="100%"
-          height="100%"
-          frameBorder="0"
-          scrolling="no"
-          allowtransparency="true"
-          className="w-full h-full"
-        ></iframe>
-      );
-    }
+    const activeLink = links.find(link => link.label === activeIframe);
+    const url = activeLink ? activeLink.embedUrl : links.find(link => link.label === 'YouTube')?.embedUrl;
+
     return (
-       <iframe
-          src="https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0"
-          width="100%"
-          height="100%"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="w-full h-full"
-        ></iframe>
+      <iframe
+        src={url}
+        width="100%"
+        height="100%"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        scrolling="no"
+        allowtransparency="true"
+        className="w-full h-full"
+      ></iframe>
     );
   };
 
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl md:overflow-hidden">
+    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
       {/* Left Section: Image */}
-       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300 p-4 space-y-4 neobrutalist-card">
-          <div className="flex-grow rounded-2xl overflow-hidden">
+       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden p-4 space-y-4 neobrutalist-card">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden">
             <IframeContent />
           </div>
-          <div className="flex items-center justify-between p-2 flex-shrink-0">
-              <p className="font-bold text-lg">My latest work</p>
-              <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
-                <Link href="https://www.youtube.com/@devpratyush?sub_confirmation=1" target="_blank">
-                  Subscribe
-                </Link>
-              </Button>
-          </div>
+          {activeIframe === 'YouTube' && (
+            <div className="flex items-center justify-between p-2 flex-shrink-0">
+                <p className="font-bold text-lg">My latest work</p>
+                <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
+                  <Link href="https://www.youtube.com/@devpratyush?sub_confirmation=1" target="_blank">
+                    Subscribe
+                  </Link>
+                </Button>
+            </div>
+          )}
         </div>
       
       {/* Right Section: Main Profile Card */}
@@ -211,8 +197,8 @@ export default function Home() {
               <div
                   key={link.label}
                   className="relative"
-                  onMouseEnter={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(link.label)}
-                  onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe('YouTube')}
+                  onMouseEnter={() => setActiveIframe(link.label)}
+                  onMouseLeave={() => setActiveIframe('YouTube')}
                 >
                   <ImageLinkButton
                     key={index}
