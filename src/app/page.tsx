@@ -108,17 +108,21 @@ export default function Home() {
   ]
 
   return (
-    <div className="flex flex-col md:flex-row gap-8 w-full max-w-6xl">
-      {/* Left Section: Latest Work */}
-      <div className="neobrutalist-card w-full md:w-1/2 p-8 md:p-10 space-y-6 flex flex-col items-center text-center">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">Latest Work</h2>
-        <div className="w-full h-full flex items-center justify-center">
-          <p className="text-muted-foreground">Coming Soon</p>
-        </div>
+    <div className="md:grid md:grid-cols-2 md:items-center w-full max-w-6xl md:h-[80vh] md:max-h-[700px] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none neobrutalist-card md:border-none md:shadow-none md:rounded-none rounded-2xl">
+      {/* Left Section: Image */}
+      <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden neobrutalist-card">
+          <Image
+            src="https://picsum.photos/seed/firepit/800/1200"
+            alt="People around a fire pit"
+            layout="fill"
+            objectFit="cover"
+            priority
+            data-ai-hint="people fire pit"
+          />
       </div>
       
       {/* Right Section: Main Profile Card */}
-      <div className="neobrutalist-card w-full md:w-1/2 p-8 md:p-10 space-y-6">
+      <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center">
 
         {/* Profile Section */}
         <div className="flex flex-col items-center text-center space-y-3">
@@ -167,19 +171,6 @@ export default function Home() {
           ))}
         </div>
         
-        {/* YouTube Embed */}
-        <div className="hidden md:block pt-4">
-          <iframe
-            width="100%"
-            height="315"
-            src="https://www.youtube.com/embed/videoseries?list=UUi-d38-s33u1F2i_pW_e_5Q"
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="rounded-lg border-2 border-border"
-          ></iframe>
-        </div>
       </div>
     </div>
   );
