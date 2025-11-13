@@ -27,9 +27,9 @@ const UnsplashIcon = () => (
 
 export default function Home() {
   // Profile Information
-  const profileImageUrl = "https://picsum.photos/seed/pratyushmishra/300/300";
-  const profileName = "Pratyush Mishra";
-  const profileBio = "Content Creator | Developer";
+  const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
+  const profileName = "Pratyush";
+  const profileBio = "Film maker";
 
   const links: ImageLinkItem[] = [
     {
