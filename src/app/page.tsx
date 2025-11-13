@@ -127,7 +127,7 @@ export default function Home() {
     if (activeIframe === 'Instagram') {
       return (
         <iframe
-          src="https://www.instagram.com/dev.pratyushh/embed"
+          src="https://www.instagram.com/p/C2-Q2_yP8_w/embed"
           width="100%"
           height="100%"
           frameBorder="0"
@@ -152,13 +152,13 @@ export default function Home() {
 
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl md:overflow-hidden">
+    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl md:overflow-hidden">
       {/* Left Section: Image */}
        <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300 p-4 space-y-4 neobrutalist-card">
           <div className="flex-grow rounded-2xl overflow-hidden">
             <IframeContent />
           </div>
-          <div className="flex items-center justify-between p-2">
+          <div className="flex items-center justify-between p-2 flex-shrink-0">
               <p className="font-bold text-lg">My latest work</p>
               <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
                 <Link href="https://www.youtube.com/@devpratyush?sub_confirmation=1" target="_blank">
@@ -169,7 +169,7 @@ export default function Home() {
         </div>
       
       {/* Right Section: Main Profile Card */}
-      <div className="w-full p-8 md:p-10 flex flex-col h-full overflow-y-auto">
+      <div className="w-full p-8 md:p-0 flex flex-col h-full overflow-y-auto">
         <div className="space-y-6 flex-grow">
           {/* Profile Section */}
           <div className="neobrutalist-card p-6">
@@ -235,3 +235,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
