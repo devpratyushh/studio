@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
@@ -42,6 +42,8 @@ const LetterboxdIcon = () => (
 export default function Home() {
   const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
   const [lastHovered, setLastHovered] = React.useState<string>('YouTube');
+  const [gradient, setGradient] = useState<string | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
@@ -118,6 +120,15 @@ export default function Home() {
     }
   ]
   
+  useEffect(() => {
+    if (gradient) {
+      document.body.style.setProperty('--active-gradient', `var(${gradient})`);
+      document.body.classList.remove('fade-out');
+    } else {
+      document.body.classList.add('fade-out');
+    }
+  }, [gradient]);
+
   const IframeContent = () => {
     const activeLabel = activeIframe || lastHovered;
     const activeLink = links.find(link => link.label === activeLabel);
@@ -128,7 +139,7 @@ export default function Home() {
         <Image
           src={url || ''}
           alt="Unsplash placeholder"
-          layout="fill"
+          fill
           objectFit="cover"
         />
       );
@@ -151,16 +162,22 @@ export default function Home() {
   };
 
   const handleMouseEnter = (link: ImageLinkItem) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     setActiveIframe(link.label);
     setLastHovered(link.label);
-     if (link.gradient) {
-      document.body.style.setProperty('--active-gradient', `var(${link.gradient})`);
+    if (link.gradient) {
+      setGradient(link.gradient);
     }
   };
 
   const handleMouseLeave = () => {
     setActiveIframe(null);
-    document.body.style.removeProperty('--active-gradient');
+    timeoutRef.current = setTimeout(() => {
+      setGradient(null);
+    }, 500); 
   };
 
 
@@ -193,7 +210,7 @@ export default function Home() {
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
-                  layout="fill"
+                  fill
                   objectFit="cover"
                   priority
                   data-ai-hint="profile picture person man"
@@ -234,7 +251,7 @@ export default function Home() {
                     isActive={activeIframe === link.label}
                   />
                   {(activeIframe === link.label || (lastHovered === link.label && !activeIframe)) && (
-                    <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
+                    <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-card" style={{color: 'hsl(var(--card))'}}/>
                   )}
               </div>
             ))}
@@ -244,5 +261,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
