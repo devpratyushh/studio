@@ -84,11 +84,11 @@ export default function Home() {
   // Note: The "Total Visits: 0" part is not implemented as it requires backend logic.
 
   return (
-    <div className="glassy w-full max-w-md p-6 md:p-8 space-y-6"> {/* Single glassy container, max-width */}
+    <div className="glassy w-full max-w-md p-8 md:p-10 space-y-8"> {/* Single glassy container, max-width, more padding */}
 
       {/* Profile Section */}
-      <div className="flex flex-col items-center text-center space-y-2">
-        <div className="relative h-24 w-24 md:h-28 md:w-28 mb-3 rounded-full overflow-hidden border-2 border-white/20 shadow-lg">
+      <div className="flex flex-col items-center text-center space-y-3">
+        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-4 rounded-full overflow-hidden border-2 border-white/20 shadow-lg">
           <Image
             src={profileImageUrl}
             alt={`Profile picture of ${profileName}`}
@@ -98,8 +98,8 @@ export default function Home() {
             data-ai-hint="profile picture person man"
           />
         </div>
-        <h1 className="text-xl md:text-2xl font-bold text-foreground">{profileName}</h1>
-        <p className="text-sm md:text-base text-muted-foreground">{profileBio}</p>
+        <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
+        <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
       </div>
 
       {/* Links Section */}
@@ -128,8 +128,4 @@ export default function Home() {
   );
 }
 
-// Remove unused imports if any remain
-// import { SocialLinks, createSocialLinks, type SocialLink } from '@/components/social-links';
-// import { LinkButton } from '@/components/link-button';
-// import { Skeleton } from '@/components/ui/skeleton';
-// import { Code, Film, Link as LinkIcon, Rss, ExternalLink, Mail, Send, Twitter } from 'lucide-react';
+    
