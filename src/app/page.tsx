@@ -66,7 +66,7 @@ export default function Home() {
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
       colorClass: 'bg-unsplash',
-      embedUrl: 'https://unsplash.com/s/photos/pratyush-mishra'
+      embedUrl: 'about:blank'
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/',
@@ -74,7 +74,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://www.instagram.com/p/C2-Q2_yP8_w/embed/'
+      embedUrl: 'about:blank'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
@@ -121,6 +121,7 @@ export default function Home() {
 
     return (
       <iframe
+        key={url}
         src={url}
         width="100%"
         height="100%"
@@ -136,7 +137,7 @@ export default function Home() {
 
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh]">
+    <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] p-4">
       {/* Left Section: Image */}
        <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden p-4 space-y-4 neobrutalist-card">
           <div className="flex-grow w-full rounded-2xl overflow-hidden h-full">
