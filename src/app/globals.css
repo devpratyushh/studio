@@ -146,7 +146,7 @@
   .neobrutalist-button:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px 0px hsl(var(--border));
-    filter: brightness(1.1);
+    filter: brightness(1.2);
   }
   .neobrutalist-button:active {
     transform: translate(2px, 2px);
@@ -155,11 +155,11 @@
   }
 
   /* Brand color hovers */
-  .bg-youtube { @apply bg-[#FF0000]; }
-  .bg-unsplash { @apply bg-white; }
-  .bg-instagram { @apply bg-[#E1306C]; }
-  .bg-wallpapers { @apply bg-[#8B5CF6]; }
-  .bg-portfolio { @apply bg-[#3B82F6]; }
+  .bg-youtube { background-color: hsla(0, 100%, 50%, 0.8); }
+  .bg-unsplash { background-color: hsla(0, 0%, 100%, 0.9); }
+  .bg-instagram { background-color: hsla(342, 78%, 53%, 0.8); }
+  .bg-wallpapers { background-color: hsla(257, 81%, 69%, 0.8); }
+  .bg-portfolio { background-color: hsla(217, 91%, 60%, 0.8); }
 
 
   .neobrutalist-icon {
@@ -169,3 +169,5 @@
     transform: rotate(-10deg);
   }
 }
+
+    
