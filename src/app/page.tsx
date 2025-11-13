@@ -42,7 +42,8 @@ const SnapchatIcon = () => (
 
 
 export default function Home() {
-  const [isInstagramHovered, setIsInstagramHovered] = React.useState(false);
+  const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
+  
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
   const profileName = "Pratyush";
@@ -107,31 +108,52 @@ export default function Home() {
       colorClass: 'text-gray-400 hover:text-white hover:drop-shadow-[0_0_5px_#ffffff]',
     }
   ]
+  
+  const IframeContent = () => {
+    if (activeIframe === 'YouTube') {
+      return (
+        <iframe
+          src="https://www.youtube.com/embed/videoseries?list=UUFp5yr8nmLus0Ai8psrmBfHZF9_foesJ0"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full"
+        ></iframe>
+      );
+    }
+    if (activeIframe === 'Instagram') {
+      return (
+        <iframe
+          src="https://www.instagram.com/dev.pratyushh/embed"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          scrolling="no"
+          allowtransparency="true"
+          className="w-full h-full"
+        ></iframe>
+      );
+    }
+    return (
+      <Image
+        src="https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="A group of people standing around a fire pit"
+        layout="fill"
+        objectFit="cover"
+        priority
+        data-ai-hint="people fire pit"
+      />
+    );
+  };
+
 
   return (
-    <div className="md:grid md:grid-cols-2 md:items-center w-full max-w-6xl md:h-screen bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
+    <div className="md:grid md:grid-cols-2 md:items-start w-full max-w-6xl md:h-screen bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
       {/* Left Section: Image */}
        <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300">
-          {isInstagramHovered ? (
-            <iframe
-              src="https://www.instagram.com/dev.pratyushh/embed"
-              width="100%"
-              height="100%"
-              frameBorder="0"
-              scrolling="no"
-              allowtransparency="true"
-              className="w-full h-full"
-            ></iframe>
-          ) : (
-            <Image
-              src="https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              alt="A group of people standing around a fire pit"
-              layout="fill"
-              objectFit="cover"
-              priority
-              data-ai-hint="people fire pit"
-            />
-          )}
+          <IframeContent />
         </div>
       
       {/* Right Section: Main Profile Card */}
@@ -171,22 +193,26 @@ export default function Home() {
 
         {/* Links Section */}
         <div className="space-y-4 pt-2">
-          {links.map((link, index) => (
+           {links.map((link, index) => (
              <div
-             key={link.label}
-             onMouseEnter={() => link.label === 'Instagram' && setIsInstagramHovered(true)}
-             onMouseLeave={() => link.label === 'Instagram' && setIsInstagramHovered(false)}
-           >
-            <ImageLinkButton
-              key={index}
-              href={link.href}
-              label={link.label}
-              description={link.description}
-              icon={link.icon}
-              isFeatured={link.isFeatured}
-              colorClass={link.colorClass}
-            />
-            </div>
+                key={link.label}
+                className="relative"
+                onMouseEnter={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(link.label)}
+                onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(null)}
+              >
+                <ImageLinkButton
+                  key={index}
+                  href={link.href}
+                  label={link.label}
+                  description={link.description}
+                  icon={link.icon}
+                  isFeatured={link.isFeatured}
+                  colorClass={link.colorClass}
+                />
+                {activeIframe === link.label && (
+                   <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
+                )}
+             </div>
           ))}
         </div>
         
@@ -194,3 +220,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
