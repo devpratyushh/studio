@@ -133,7 +133,7 @@
   }
 
   .bio-card {
-    @apply bg-card/40;
+    @apply bg-card/60;
   }
 
   .neobrutalist-button {
