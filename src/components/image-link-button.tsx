@@ -10,7 +10,7 @@ export interface ImageLinkItem {
   description: string;
   icon?: React.ReactNode;
   isFeatured?: boolean;
-  hoverClass?: string;
+  colorClass?: string;
 }
 
 export function ImageLinkButton({
@@ -19,8 +19,12 @@ export function ImageLinkButton({
   description,
   icon,
   isFeatured,
-  hoverClass
+  colorClass
 }: ImageLinkItem) {
+  const isUnsplash = label === 'Unsplash';
+  const descriptionColor = isUnsplash ? 'text-gray-500' : 'text-gray-200';
+  const labelColor = isUnsplash ? 'text-black' : 'text-white';
+  
   return (
     <Link
       href={href}
@@ -28,7 +32,7 @@ export function ImageLinkButton({
       rel="noopener noreferrer"
       className={cn(
         "neobrutalist-button relative text-left",
-        hoverClass
+        colorClass
       )}
     >
       {/* Icon */}
@@ -37,9 +41,9 @@ export function ImageLinkButton({
               </div>}
 
       {/* Text Content */}
-      <div className="flex-grow">
-        <p className="font-semibold text-sm text-foreground">{label}</p>
-        <p className="text-xs text-muted-foreground">{description}</p>
+      <div className={cn("flex-grow", isUnsplash && "neobrutalist-icon-unsplash")}>
+        <p className={cn("font-semibold text-sm", labelColor)}>{label}</p>
+        <p className={cn("text-xs", descriptionColor)}>{description}</p>
       </div>
 
        {/* Featured Badge */}

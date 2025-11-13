@@ -133,32 +133,34 @@
   }
 
   .neobrutalist-button {
-    @apply bg-background border-2 rounded-xl flex items-center p-4 w-full space-x-4 transition-all duration-200;
+    @apply border-2 rounded-xl flex items-center p-4 w-full space-x-4 transition-all duration-200 text-white;
     box-shadow: 4px 4px 0px 0px hsl(var(--border));
   }
+  .neobrutalist-button p, .neobrutalist-button .neobrutalist-icon {
+    @apply text-white;
+  }
+  .neobrutalist-button .neobrutalist-icon-unsplash p {
+    @apply text-black;
+  }
+
   .neobrutalist-button:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px 0px hsl(var(--border));
+    filter: brightness(1.1);
   }
   .neobrutalist-button:active {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px 0px hsl(var(--border));
+    filter: brightness(0.9);
   }
 
   /* Brand color hovers */
-  .neobrutalist-button.hover-youtube:hover { @apply bg-[#FF0000]; }
-  .neobrutalist-button.hover-unsplash:hover { @apply bg-black; }
-  .neobrutalist-button.hover-instagram:hover { @apply bg-[#E1306C]; }
-  .neobrutalist-button.hover-wallpapers:hover { @apply bg-[#8B5CF6]; }
-  .neobrutalist-button.hover-portfolio:hover { @apply bg-[#3B82F6]; }
+  .bg-youtube { @apply bg-[#FF0000]; }
+  .bg-unsplash { @apply bg-white; }
+  .bg-instagram { @apply bg-[#E1306C]; }
+  .bg-wallpapers { @apply bg-[#8B5CF6]; }
+  .bg-portfolio { @apply bg-[#3B82F6]; }
 
-  /* Adjust text color on hover for better contrast */
-  .neobrutalist-button:hover p {
-    @apply text-white;
-  }
-  .neobrutalist-button:hover .neobrutalist-icon {
-    @apply text-white;
-  }
 
   .neobrutalist-icon {
      @apply transition-transform duration-200;

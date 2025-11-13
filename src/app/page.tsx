@@ -9,7 +9,7 @@ import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe } from 'l
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
     <svg
-      className="h-6 w-6 text-foreground neobrutalist-icon"
+      className="h-6 w-6 text-black neobrutalist-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -36,37 +36,37 @@ export default function Home() {
       href: 'https://www.youtube.com/@devpratyush',
       label: 'YouTube',
       description: 'Coz Cinema',
-      icon: <Youtube className="h-6 w-6 text-foreground neobrutalist-icon" />,
+      icon: <Youtube className="h-6 w-6 neobrutalist-icon" />,
       isFeatured: true,
-      hoverClass: 'hover-youtube'
+      colorClass: 'bg-youtube'
     },
     {
       href: 'https://unsplash.com/@devpratyush',
       label: 'Unsplash',
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
-      hoverClass: 'hover-unsplash'
+      colorClass: 'bg-unsplash'
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/',
       label: 'Instagram',
       description: 'Dopamine inducers.',
-      icon: <InstagramIcon className="h-6 w-6 text-foreground neobrutalist-icon" />,
-      hoverClass: 'hover-instagram'
+      icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
+      colorClass: 'bg-instagram'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
       label: 'Wallpapers',
       description: 'Sundar photu',
-      icon: <Wallpaper className="h-6 w-6 text-foreground neobrutalist-icon" />,
-      hoverClass: 'hover-wallpapers'
+      icon: <Wallpaper className="h-6 w-6 neobrutalist-icon" />,
+      colorClass: 'bg-wallpapers'
     },
     {
       href: 'https://devpratyush.in.net/',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
-      icon: <Globe className="h-6 w-6 text-foreground neobrutalist-icon" />,
-      hoverClass: 'hover-portfolio'
+      icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
+      colorClass: 'bg-portfolio'
     },
   ];
 
@@ -99,7 +99,7 @@ export default function Home() {
             description={link.description}
             icon={link.icon}
             isFeatured={link.isFeatured}
-            hoverClass={link.hoverClass}
+            colorClass={link.colorClass}
           />
         ))}
       </div>
