@@ -99,9 +99,9 @@
     background-size: 300% 300%;
     background-image: linear-gradient(
       -45deg,
-      hsl(var(--primary) / 0.5),
-      hsl(var(--secondary) / 0.5),
-      hsl(var(--accent) / 0.5),
+      hsl(35 95% 55% / 0.5), /* Warmer Orange */
+      hsl(50 95% 55% / 0.5), /* Warmer Yellow */
+      hsl(10 95% 55% / 0.5), /* Warmer Red */
       hsl(var(--background))
     );
     animation: gradient-animation 10s ease infinite;
@@ -142,17 +142,31 @@
   .neobrutalist-button .neobrutalist-icon-unsplash p {
     @apply text-black;
   }
-
   .neobrutalist-button:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px 0px hsl(var(--border));
     filter: brightness(1.2);
   }
+
+  .unsplash-shadow {
+    box-shadow: 4px 4px 0px 0px hsl(45 95% 55%);
+  }
+
+  .unsplash-shadow:hover {
+    box-shadow: 6px 6px 0px 0px hsl(45 95% 55%);
+  }
+
   .neobrutalist-button:active {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px 0px hsl(var(--border));
     filter: brightness(0.9);
   }
+
+  .unsplash-shadow:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px hsl(45 95% 55%);
+  }
+
 
   /* Brand color hovers */
   .bg-youtube { background-color: hsla(0, 100%, 50%, 0.8); }

@@ -22,8 +22,8 @@ export function ImageLinkButton({
   colorClass
 }: ImageLinkItem) {
   const isUnsplash = label === 'Unsplash';
-  const descriptionColor = isUnsplash ? 'text-gray-200' : 'text-gray-200';
-  const labelColor = isUnsplash ? 'text-white' : 'text-white';
+  const descriptionColor = 'text-gray-200';
+  const labelColor = 'text-white';
   
   return (
     <Link
@@ -32,11 +32,12 @@ export function ImageLinkButton({
       rel="noopener noreferrer"
       className={cn(
         "neobrutalist-button relative text-left",
-        colorClass
+        colorClass,
+        isUnsplash && "unsplash-shadow"
       )}
     >
       {/* Icon */}
-      {icon && <div className={cn("flex-shrink-0 w-8 h-8 flex items-center justify-center", isUnsplash && "neobrutalist-icon-unsplash")}>
+      {icon && <div className={cn("flex-shrink-0 w-8 h-8 flex items-center justify-center")}>
                 {icon}
               </div>}
 
