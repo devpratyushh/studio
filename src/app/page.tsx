@@ -137,14 +137,15 @@ export default function Home() {
       );
     }
     return (
-      <Image
-        src="https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-        alt="A group of people standing around a fire pit"
-        layout="fill"
-        objectFit="cover"
-        priority
-        data-ai-hint="people fire pit"
-      />
+       <iframe
+          src="https://www.youtube.com/embed/fa2lg3EZj80?autoplay=1&mute=1&loop=1&playlist=fa2lg3EZj80&controls=0"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full"
+        ></iframe>
     );
   };
 
