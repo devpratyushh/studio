@@ -160,7 +160,7 @@ export default function Home() {
           {/* Profile Section */}
           <div className="neobrutalist-card p-6">
               <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-3xl overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
                   <Image
                   src={profileImageUrl}
                   alt={`Profile picture of ${profileName}`}
