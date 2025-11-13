@@ -154,7 +154,7 @@ export default function Home() {
   return (
     <div className="md:grid md:grid-cols-2 md:items-start w-full max-w-6xl h-full md:h-auto md:max-h-[90vh] bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl md:overflow-hidden">
       {/* Left Section: Image */}
-       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300 p-4 space-y-4">
+       <div className="relative hidden md:flex flex-col w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300 p-4 space-y-4 neobrutalist-card">
           <div className="flex-grow rounded-2xl overflow-hidden">
             <IframeContent />
           </div>
@@ -172,35 +172,37 @@ export default function Home() {
       <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center overflow-y-auto h-full">
 
         {/* Profile Section */}
-        <div className="flex flex-col items-center text-center space-y-3">
-          <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
-            <Image
-              src={profileImageUrl}
-              alt={`Profile picture of ${profileName}`}
-              layout="fill"
-              objectFit="cover"
-              priority
-              data-ai-hint="profile picture person man"
-            />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
-          <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
-          <div className="flex space-x-4 pt-2">
-            {socialLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
-              >
-                <div className="w-full h-full">
-                  {link.icon}
-                </div>
-              </Link>
-            ))}
-          </div>
+        <div className="neobrutalist-card p-6">
+            <div className="flex flex-col items-center text-center space-y-3">
+            <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
+                <Image
+                src={profileImageUrl}
+                alt={`Profile picture of ${profileName}`}
+                layout="fill"
+                objectFit="cover"
+                priority
+                data-ai-hint="profile picture person man"
+                />
+            </div>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
+            <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
+            <div className="flex space-x-4 pt-2">
+                {socialLinks.map((link) => (
+                <Link
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+                >
+                    <div className="w-full h-full">
+                    {link.icon}
+                    </div>
+                </Link>
+                ))}
+            </div>
+            </div>
         </div>
 
         {/* Links Section */}
