@@ -42,6 +42,7 @@ const SnapchatIcon = () => (
 
 
 export default function Home() {
+  const [isInstagramHovered, setIsInstagramHovered] = React.useState(false);
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
   const profileName = "Pratyush";
@@ -110,23 +111,35 @@ export default function Home() {
   return (
     <div className="md:grid md:grid-cols-2 md:items-center w-full max-w-6xl md:h-screen bg-card/60 md:bg-transparent backdrop-blur-lg md:backdrop-blur-none rounded-2xl">
       {/* Left Section: Image */}
-      <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="A group of people standing around a fire pit"
-            layout="fill"
-            objectFit="cover"
-            priority
-            data-ai-hint="people fire pit"
-          />
-      </div>
+       <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden transition-opacity duration-300">
+          {isInstagramHovered ? (
+            <iframe
+              src="https://www.instagram.com/dev.pratyushh/embed"
+              width="100%"
+              height="100%"
+              frameBorder="0"
+              scrolling="no"
+              allowTransparency
+              className="w-full h-full"
+            ></iframe>
+          ) : (
+            <Image
+              src="https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="A group of people standing around a fire pit"
+              layout="fill"
+              objectFit="cover"
+              priority
+              data-ai-hint="people fire pit"
+            />
+          )}
+        </div>
       
       {/* Right Section: Main Profile Card */}
       <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center">
 
         {/* Profile Section */}
         <div className="flex flex-col items-center text-center space-y-3">
-          <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg">
+          <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
             <Image
               src={profileImageUrl}
               alt={`Profile picture of ${profileName}`}
@@ -159,6 +172,11 @@ export default function Home() {
         {/* Links Section */}
         <div className="space-y-4 pt-2">
           {links.map((link, index) => (
+             <div
+             key={link.label}
+             onMouseEnter={() => link.label === 'Instagram' && setIsInstagramHovered(true)}
+             onMouseLeave={() => link.label === 'Instagram' && setIsInstagramHovered(false)}
+           >
             <ImageLinkButton
               key={index}
               href={link.href}
@@ -168,6 +186,7 @@ export default function Home() {
               isFeatured={link.isFeatured}
               colorClass={link.colorClass}
             />
+            </div>
           ))}
         </div>
         
