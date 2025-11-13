@@ -76,7 +76,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://snapwidget.com/embed/1072553',
+      embedUrl: 'https://snapwidget.com/embed/1072554',
       gradient: '--instagram-gradient'
     },
     {
@@ -144,6 +144,26 @@ export default function Home() {
         />
       );
     }
+    
+    if (!url || activeLabel === 'Instagram' && activeLink?.embedUrl?.includes('snapwidget')) {
+      const snapwidgetUrl = activeLink?.embedUrl;
+       return (
+          <iframe
+            key={snapwidgetUrl}
+            src={snapwidgetUrl}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            scrolling="no"
+            allowtransparency="true"
+            className="snapwidget-widget"
+          ></iframe>
+        );
+    }
+    
+    if (activeLabel === 'Instagram' || activeLabel === 'Unsplash') {
+        return <div className="w-full h-full bg-background" />;
+    }
 
     return (
       <iframe
@@ -204,36 +224,39 @@ export default function Home() {
       <div className="w-full p-8 flex flex-col h-full overflow-y-auto">
         <div className="space-y-6 flex-grow pr-4">
           {/* Profile Section */}
-          <div className="neobrutalist-card bio-card p-8">
-              <div className="flex flex-col items-center text-center space-y-3">
-              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-[2.5rem] overflow-hidden">
-                  <Image
-                  src={profileImageUrl}
-                  alt={`Profile picture of ${profileName}`}
-                  fill
-                  objectFit="cover"
-                  priority
-                  data-ai-hint="profile picture person man"
-                  />
+          <div className="neobrutalist-card bio-card p-6">
+              <div className="flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6">
+                <div className="relative h-24 w-24 md:h-20 md:w-20 flex-shrink-0">
+                    <Image
+                    src={profileImageUrl}
+                    alt={`Profile picture of ${profileName}`}
+                    fill
+                    objectFit="cover"
+                    priority
+                    className="rounded-full"
+                    data-ai-hint="profile picture person man"
+                    />
+                </div>
+                <div className="flex flex-col">
+                  <h1 className="text-2xl font-bold text-foreground">{profileName}</h1>
+                  <p className="text-md text-muted-foreground">{profileBio}</p>
+                </div>
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
-              <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
-              <div className="flex space-x-4 pt-2">
+              <div className="flex justify-center md:justify-start space-x-4 pt-4 mt-4 md:mt-0 md:pt-0 md:ml-[calc(5rem+1.5rem)] border-t md:border-t-0 border-border/20">
                   {socialLinks.map((link) => (
-                  <Link
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={link.label}
-                      className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
-                  >
-                      <div className="w-full h-full">
-                      {link.icon}
-                      </div>
-                  </Link>
+                    <Link
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.label}
+                        className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+                    >
+                        <div className="w-full h-full">
+                        {link.icon}
+                        </div>
+                    </Link>
                   ))}
-              </div>
               </div>
           </div>
 
