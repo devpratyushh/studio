@@ -36,32 +36,37 @@ export default function Home() {
       href: 'https://www.youtube.com/@devpratyush',
       label: 'YouTube',
       description: 'Coz Cinema',
-      icon: <Youtube className="h-6 w-6 text-red-500 neobrutalist-icon" />,
+      icon: <Youtube className="h-6 w-6 text-foreground neobrutalist-icon" />,
       isFeatured: true,
+      hoverClass: 'hover-youtube'
     },
     {
       href: 'https://unsplash.com/@devpratyush',
       label: 'Unsplash',
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
+      hoverClass: 'hover-unsplash'
     },
     {
       href: 'https://www.instagram.com/dev.pratyushh/',
       label: 'Instagram',
       description: 'Dopamine inducers.',
-      icon: <InstagramIcon className="h-6 w-6 text-[#E1306C] neobrutalist-icon" />,
+      icon: <InstagramIcon className="h-6 w-6 text-foreground neobrutalist-icon" />,
+      hoverClass: 'hover-instagram'
     },
     {
       href: 'https://www.playbook.com/s/mishra/wallpapers',
       label: 'Wallpapers',
       description: 'Sundar photu',
-      icon: <Wallpaper className="h-6 w-6 text-purple-500 neobrutalist-icon" />,
+      icon: <Wallpaper className="h-6 w-6 text-foreground neobrutalist-icon" />,
+      hoverClass: 'hover-wallpapers'
     },
     {
       href: 'https://devpratyush.in.net/',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
-      icon: <Globe className="h-6 w-6 text-blue-500 neobrutalist-icon" />,
+      icon: <Globe className="h-6 w-6 text-foreground neobrutalist-icon" />,
+      hoverClass: 'hover-portfolio'
     },
   ];
 
@@ -94,6 +99,7 @@ export default function Home() {
             description={link.description}
             icon={link.icon}
             isFeatured={link.isFeatured}
+            hoverClass={link.hoverClass}
           />
         ))}
       </div>

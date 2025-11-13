@@ -10,6 +10,7 @@ export interface ImageLinkItem {
   description: string;
   icon?: React.ReactNode;
   isFeatured?: boolean;
+  hoverClass?: string;
 }
 
 export function ImageLinkButton({
@@ -17,7 +18,8 @@ export function ImageLinkButton({
   label,
   description,
   icon,
-  isFeatured
+  isFeatured,
+  hoverClass
 }: ImageLinkItem) {
   return (
     <Link
@@ -25,7 +27,8 @@ export function ImageLinkButton({
       target="_blank" // Open in new tab/window
       rel="noopener noreferrer"
       className={cn(
-        "neobrutalist-button relative text-left"
+        "neobrutalist-button relative text-left",
+        hoverClass
       )}
     >
       {/* Icon */}

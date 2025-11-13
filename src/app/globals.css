@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    /* Neobrutalist Theme - High Contrast */
+    /* Neobrutalist Theme - High Contrast & Colorful */
     --background: 240 10% 95%; /* Off-white */
     --foreground: 0 0% 10%;   /* Near-black */
 
@@ -96,13 +96,27 @@
     box-shadow: 4px 4px 0px 0px hsl(var(--border));
   }
   .neobrutalist-button:hover {
-    @apply bg-secondary;
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px 0px hsl(var(--border));
   }
   .neobrutalist-button:active {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px 0px hsl(var(--border));
+  }
+
+  /* Brand color hovers */
+  .neobrutalist-button.hover-youtube:hover { @apply bg-[#FF0000]; }
+  .neobrutalist-button.hover-unsplash:hover { @apply bg-black; }
+  .neobrutalist-button.hover-instagram:hover { @apply bg-[#E1306C]; }
+  .neobrutalist-button.hover-wallpapers:hover { @apply bg-[#8B5CF6]; }
+  .neobrutalist-button.hover-portfolio:hover { @apply bg-[#3B82F6]; }
+
+  /* Adjust text color on hover for better contrast */
+  .neobrutalist-button:hover p {
+    @apply text-white;
+  }
+  .neobrutalist-button:hover .neobrutalist-icon {
+    @apply text-white;
   }
 
   .neobrutalist-icon {
