@@ -42,7 +42,7 @@ const LetterboxdIcon = () => (
 export default function Home() {
   const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
   const [lastHovered, setLastHovered] = React.useState<string>('YouTube');
-  const [gradient, setGradient] = useState<string | null>(null);
+  const [gradient, setGradient] = useState<string | null>('--youtube-gradient');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Profile Information
@@ -67,7 +67,7 @@ export default function Home() {
       description: 'High-quality images.',
       icon: <UnsplashIcon />,
       colorClass: 'bg-unsplash',
-      embedUrl: 'https://picsum.photos/seed/picsum/1200/800',
+      embedUrl: 'https://images.unsplash.com/photo-1714825756232-727168945366?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       gradient: '--unsplash-gradient'
     },
     {
@@ -140,16 +140,27 @@ export default function Home() {
           src={url || ''}
           alt="Unsplash placeholder"
           fill
-          objectFit="cover"
+          style={{ objectFit: 'cover' }}
         />
       );
     }
     
     // Fallback for links that might block embedding
     if (activeLabel === 'Instagram') {
-      if (!url) {
-        return <div className="w-full h-full bg-background" />;
-      }
+      return (
+        <iframe
+            key={url}
+            src={url}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            scrolling="no"
+            allowtransparency="true"
+            className="w-full h-full"
+        ></iframe>
+        );
     }
 
     return (
@@ -183,7 +194,10 @@ export default function Home() {
   const handleMouseLeave = () => {
     setActiveIframe(null);
     timeoutRef.current = setTimeout(() => {
-      setGradient(null);
+        // Only fade out if the mouse hasn't entered another button
+        if (!activeIframe) {
+            setGradient(null);
+        }
     }, 1500); 
   };
 
@@ -195,7 +209,7 @@ export default function Home() {
           <div className="flex-grow w-full rounded-2xl overflow-hidden h-full">
             <IframeContent />
           </div>
-          {(activeIframe === 'YouTube' || lastHovered === 'YouTube' && !activeIframe) && (
+          {(activeIframe === 'YouTube' || (lastHovered === 'YouTube' && !activeIframe)) && (
             <div className="flex items-center justify-between p-2 flex-shrink-0">
                 <p className="font-bold text-lg">My latest work</p>
                 <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg" size="lg">
@@ -218,7 +232,7 @@ export default function Home() {
                     src={profileImageUrl}
                     alt={`Profile picture of ${profileName}`}
                     fill
-                    objectFit="cover"
+                    style={{objectFit: 'cover'}}
                     priority
                     className="rounded-full drop-shadow-lg"
                     data-ai-hint="profile picture person man"
@@ -271,3 +285,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
