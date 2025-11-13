@@ -22,8 +22,8 @@ export function ImageLinkButton({
   colorClass
 }: ImageLinkItem) {
   const isUnsplash = label === 'Unsplash';
-  const descriptionColor = isUnsplash ? 'text-gray-500' : 'text-gray-200';
-  const labelColor = isUnsplash ? 'text-black' : 'text-white';
+  const descriptionColor = isUnsplash ? 'text-gray-200' : 'text-gray-200';
+  const labelColor = isUnsplash ? 'text-white' : 'text-white';
   
   return (
     <Link

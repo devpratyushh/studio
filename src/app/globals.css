@@ -156,7 +156,7 @@
 
   /* Brand color hovers */
   .bg-youtube { background-color: hsla(0, 100%, 50%, 0.8); }
-  .bg-unsplash { background-color: hsla(0, 0%, 100%, 0.9); }
+  .bg-unsplash { background-color: hsla(0, 0%, 0%, 0.9); }
   .bg-instagram { background-color: hsla(342, 78%, 53%, 0.8); }
   .bg-wallpapers { background-color: hsla(270, 90%, 65%, 0.8); }
   .bg-portfolio { background-color: hsla(195, 100%, 50%, 0.8); }

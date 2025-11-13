@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
     <svg
-      className="h-6 w-6 text-black neobrutalist-icon"
+      className="h-6 w-6 text-white neobrutalist-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
