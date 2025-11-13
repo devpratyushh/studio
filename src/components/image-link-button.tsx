@@ -42,8 +42,8 @@ export function ImageLinkButton({
 
       {/* Text Content */}
       <div className={cn("flex-grow", isUnsplash && "neobrutalist-icon-unsplash")}>
-        <p className={cn("font-semibold text-sm", labelColor)}>{label}</p>
-        <p className={cn("text-xs", descriptionColor)}>{description}</p>
+        <p className={cn("font-bold text-lg", labelColor)}>{label}</p>
+        <p className={cn("text-sm", descriptionColor)}>{description}</p>
       </div>
 
        {/* Featured Badge */}

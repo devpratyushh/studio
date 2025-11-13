@@ -4,7 +4,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
-import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe } from 'lucide-react';
+import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, MessageCircle } from 'lucide-react';
 
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
@@ -24,12 +24,31 @@ const UnsplashIcon = () => (
     </svg>
   );
 
+// Inline SVG for Snapchat icon
+const SnapchatIcon = () => (
+  <svg
+    className="h-6 w-6 neobrutalist-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M12.25 2.25c-5.52 0-10 3.91-10 8.74 0 5.52 4.48 7.01 10 7.01 5.52 0 10-1.49 10-7.01 0-4.83-4.48-8.74-10-8.74zm0 14.5c-4.41 0-8-2.69-8-6s3.59-6 8-6 8 2.69 8 6-3.59 6-8 6z" />
+    <path d="M16.25 8.25c-.41 0-.75.34-.75.75s.34.75.75.75.75-.34.75-.75-.34-.75-.75-.75z" />
+    <path d="M8.25 8.25c-.41 0-.75.34-.75.75s.34.75.75.75.75-.34.75-.75-.34-.75-.75-.75z" />
+    <path d="M12.25 12.25c-1.66 0-3 1.34-3 3h6c0-1.66-1.34-3-3-3z" />
+  </svg>
+);
+
 
 export default function Home() {
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
   const profileName = "Pratyush";
-  const profileBio = "Film maker";
+  const profileBio = "Kahanikaar | Developer";
 
   const links: ImageLinkItem[] = [
     {
@@ -67,6 +86,20 @@ export default function Home() {
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-portfolio'
+    },
+    {
+      href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
+      label: 'LinkedIn',
+      description: 'Connect with me professionally',
+      icon: <Linkedin className="h-6 w-6 neobrutalist-icon" />,
+      colorClass: 'bg-linkedin',
+    },
+    {
+      href: 'https://www.snapchat.com/add/pratyushmishra',
+      label: 'Snapchat',
+      description: 'Daily stories and fun',
+      icon: <SnapchatIcon />,
+      colorClass: 'bg-snapchat',
     },
   ];
 
