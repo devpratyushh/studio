@@ -112,7 +112,7 @@ export default function Home() {
       {/* Left Section: Image */}
       <div className="relative hidden md:block w-full h-full rounded-2xl overflow-hidden neobrutalist-card">
           <Image
-            src="https://picsum.photos/seed/firepit/800/1200"
+            src="https://picsum.photos/seed/campfire/800/1200"
             alt="People around a fire pit"
             layout="fill"
             objectFit="cover"
