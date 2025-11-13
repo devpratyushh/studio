@@ -108,67 +108,78 @@ export default function Home() {
   ]
 
   return (
-    <div className="neobrutalist-card w-full max-w-md p-8 md:p-10 space-y-6">
-
-      {/* Profile Section */}
-      <div className="flex flex-col items-center text-center space-y-3">
-        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg">
-          <Image
-            src={profileImageUrl}
-            alt={`Profile picture of ${profileName}`}
-            layout="fill"
-            objectFit="cover"
-            priority
-            data-ai-hint="profile picture person man"
-          />
+    <div className="flex flex-col md:flex-row gap-8 w-full max-w-6xl">
+      {/* Left Section: Latest Work */}
+      <div className="neobrutalist-card w-full md:w-1/2 p-8 md:p-10 space-y-6 flex flex-col items-center text-center">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground">Latest Work</h2>
+        <div className="w-full h-full flex items-center justify-center">
+          <p className="text-muted-foreground">Coming Soon</p>
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
-        <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
-        <div className="flex space-x-4 pt-2">
-          {socialLinks.map((link) => (
-             <Link
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
-            >
-              <div className="w-full h-full">
-                {link.icon}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Links Section */}
-      <div className="space-y-4 pt-2">
-        {links.map((link, index) => (
-          <ImageLinkButton
-            key={index}
-            href={link.href}
-            label={link.label}
-            description={link.description}
-            icon={link.icon}
-            isFeatured={link.isFeatured}
-            colorClass={link.colorClass}
-          />
-        ))}
       </div>
       
-      {/* YouTube Embed */}
-      <div className="hidden md:block pt-4">
-        <iframe
-          width="100%"
-          height="315"
-          src="https://www.youtube.com/embed/videoseries?list=UUi-d38-s33u1F2i_pW_e_5Q"
-          title="YouTube video player"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="rounded-lg border-2 border-border"
-        ></iframe>
+      {/* Right Section: Main Profile Card */}
+      <div className="neobrutalist-card w-full md:w-1/2 p-8 md:p-10 space-y-6">
+
+        {/* Profile Section */}
+        <div className="flex flex-col items-center text-center space-y-3">
+          <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg">
+            <Image
+              src={profileImageUrl}
+              alt={`Profile picture of ${profileName}`}
+              layout="fill"
+              objectFit="cover"
+              priority
+              data-ai-hint="profile picture person man"
+            />
+          </div>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
+          <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
+          <div className="flex space-x-4 pt-2">
+            {socialLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+              >
+                <div className="w-full h-full">
+                  {link.icon}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Links Section */}
+        <div className="space-y-4 pt-2">
+          {links.map((link, index) => (
+            <ImageLinkButton
+              key={index}
+              href={link.href}
+              label={link.label}
+              description={link.description}
+              icon={link.icon}
+              isFeatured={link.isFeatured}
+              colorClass={link.colorClass}
+            />
+          ))}
+        </div>
+        
+        {/* YouTube Embed */}
+        <div className="hidden md:block pt-4">
+          <iframe
+            width="100%"
+            height="315"
+            src="https://www.youtube.com/embed/videoseries?list=UUi-d38-s33u1F2i_pW_e_5Q"
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="rounded-lg border-2 border-border"
+          ></iframe>
+        </div>
       </div>
     </div>
   );
