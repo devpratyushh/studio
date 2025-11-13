@@ -169,68 +169,68 @@ export default function Home() {
         </div>
       
       {/* Right Section: Main Profile Card */}
-      <div className="w-full p-8 md:p-10 space-y-6 flex flex-col justify-center overflow-y-auto h-full">
+      <div className="w-full p-8 md:p-10 flex flex-col h-full overflow-y-auto">
+        <div className="space-y-6 flex-grow">
+          {/* Profile Section */}
+          <div className="neobrutalist-card p-6">
+              <div className="flex flex-col items-center text-center space-y-3">
+              <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
+                  <Image
+                  src={profileImageUrl}
+                  alt={`Profile picture of ${profileName}`}
+                  layout="fill"
+                  objectFit="cover"
+                  priority
+                  data-ai-hint="profile picture person man"
+                  />
+              </div>
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
+              <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
+              <div className="flex space-x-4 pt-2">
+                  {socialLinks.map((link) => (
+                  <Link
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+                  >
+                      <div className="w-full h-full">
+                      {link.icon}
+                      </div>
+                  </Link>
+                  ))}
+              </div>
+              </div>
+          </div>
 
-        {/* Profile Section */}
-        <div className="neobrutalist-card p-6">
-            <div className="flex flex-col items-center text-center space-y-3">
-            <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg animate-pulse-slow">
-                <Image
-                src={profileImageUrl}
-                alt={`Profile picture of ${profileName}`}
-                layout="fill"
-                objectFit="cover"
-                priority
-                data-ai-hint="profile picture person man"
-                />
-            </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
-            <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
-            <div className="flex space-x-4 pt-2">
-                {socialLinks.map((link) => (
-                <Link
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.label}
-                    className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+          {/* Links Section */}
+          <div className="space-y-4 pt-2">
+            {links.map((link, index) => (
+              <div
+                  key={link.label}
+                  className="relative"
+                  onMouseEnter={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(link.label)}
+                  onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe('YouTube')}
                 >
-                    <div className="w-full h-full">
-                    {link.icon}
-                    </div>
-                </Link>
-                ))}
-            </div>
-            </div>
+                  <ImageLinkButton
+                    key={index}
+                    href={link.href}
+                    label={link.label}
+                    description={link.description}
+                    icon={link.icon}
+                    isFeatured={link.isFeatured}
+                    colorClass={link.colorClass}
+                    isActive={activeIframe === link.label}
+                  />
+                  {activeIframe === link.label && (
+                    <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
+                  )}
+              </div>
+            ))}
+          </div>
         </div>
-
-        {/* Links Section */}
-        <div className="space-y-4 pt-2">
-           {links.map((link, index) => (
-             <div
-                key={link.label}
-                className="relative"
-                onMouseEnter={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe(link.label)}
-                onMouseLeave={() => (link.label === 'Instagram' || link.label === 'YouTube') && setActiveIframe('YouTube')}
-              >
-                <ImageLinkButton
-                  key={index}
-                  href={link.href}
-                  label={link.label}
-                  description={link.description}
-                  icon={link.icon}
-                  isFeatured={link.isFeatured}
-                  colorClass={link.colorClass}
-                  isActive={activeIframe === link.label}
-                />
-                {activeIframe === link.label && (
-                   <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-current" style={{color: 'hsl(var(--background))'}}/>
-                )}
-             </div>
-          ))}
-        </div>
-        
       </div>
     </div>
   );
