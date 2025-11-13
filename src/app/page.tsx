@@ -211,7 +211,7 @@ export default function Home() {
           {(activeIframe === 'YouTube' || lastHovered === 'YouTube' && !activeIframe) && (
             <div className="flex items-center justify-between p-2 flex-shrink-0">
                 <p className="font-bold text-lg">My latest work</p>
-                <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg">
+                <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg" size="lg">
                   <Link href="https://www.youtube.com/@devpratyush?sub_confirmation=1" target="_blank">
                     Subscribe
                   </Link>
@@ -233,13 +233,13 @@ export default function Home() {
                     fill
                     objectFit="cover"
                     priority
-                    className="rounded-full"
+                    className="rounded-full drop-shadow-lg"
                     data-ai-hint="profile picture person man"
                     />
                 </div>
                 <div className="flex flex-col">
                   <h1 className="text-2xl font-bold text-foreground">{profileName}</h1>
-                  <p className="text-md text-muted-foreground">{profileBio}</p>
+                  <p className="text-md text-white">{profileBio}</p>
                 </div>
               </div>
               <div className="flex justify-center md:justify-start space-x-4 pt-4 mt-4 md:mt-0 md:pt-0 md:ml-[calc(5rem+1.5rem)] border-t md:border-t-0 border-border/20">
@@ -284,3 +284,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
