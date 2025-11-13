@@ -111,12 +111,12 @@
     background: var(--active-gradient, var(--default-gradient));
     background-size: 200% 200%;
     animation: background-pan 10s ease-in-out infinite;
-    opacity: 1;
+    opacity: 0;
     transition: opacity 1.5s ease-in-out;
   }
 
-  body.fade-out::before {
-    opacity: 0;
+  body.gradient-active::before {
+    opacity: 1;
   }
 }
 
@@ -193,3 +193,5 @@
     transform: rotate(-10deg);
   }
 }
+
+    

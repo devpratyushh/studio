@@ -40,10 +40,8 @@ const LetterboxdIcon = () => (
 
 
 export default function Home() {
-  const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
-  const [lastHovered, setLastHovered] = React.useState<string>('YouTube');
+  const [activeIframe, setActiveIframe] = React.useState<string>('YouTube');
   const [gradient, setGradient] = useState<string | null>('--youtube-gradient');
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
@@ -76,7 +74,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://www.instagram.com/dev.pratyushh/',
+      embedUrl: 'https://www.instagram.com/dev.pratyushh/embed',
       gradient: '--instagram-gradient'
     },
     {
@@ -121,95 +119,70 @@ export default function Home() {
   ]
   
   useEffect(() => {
-    if (gradient) {
-      document.body.style.setProperty('--active-gradient', `var(${gradient})`);
-      document.body.classList.remove('fade-out');
-    } else {
-      document.body.classList.add('fade-out');
-    }
+    document.body.style.setProperty('--active-gradient', `var(${gradient})`);
+    document.body.classList.add('gradient-active');
   }, [gradient]);
 
-  const IframeContent = () => {
-    const activeLabel = activeIframe || lastHovered;
-    const activeLink = links.find(link => link.label === activeLabel);
-    let url = activeLink ? activeLink.embedUrl : links.find(link => link.label === 'YouTube')?.embedUrl;
-
-    if (activeLabel === 'Unsplash') {
-      return (
-        <Image
-          src={url || ''}
-          alt="Unsplash placeholder"
-          fill
-          style={{ objectFit: 'cover' }}
-        />
-      );
-    }
-    
-    // Fallback for links that might block embedding
-    if (activeLabel === 'Instagram') {
-      return (
-        <iframe
-            key={url}
-            src={url}
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            scrolling="no"
-            allowtransparency="true"
-            className="w-full h-full"
-        ></iframe>
-        );
-    }
-
-    return (
-      <iframe
-        key={url}
-        src={url}
-        width="100%"
-        height="100%"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        scrolling="no"
-        allowtransparency="true"
-        className="w-full h-full"
-      ></iframe>
-    );
-  };
-
   const handleMouseEnter = (link: ImageLinkItem) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
     setActiveIframe(link.label);
-    setLastHovered(link.label);
     if (link.gradient) {
       setGradient(link.gradient);
     }
   };
 
   const handleMouseLeave = () => {
-    setActiveIframe(null);
-    timeoutRef.current = setTimeout(() => {
-        // Only fade out if the mouse hasn't entered another button
-        if (!activeIframe) {
-            setGradient(null);
-        }
-    }, 1500); 
+    // No longer need to do anything complex here, as the active state handles it.
   };
-
 
   return (
     <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-7xl h-full p-4">
       {/* Left Section: Image */}
        <div className="relative hidden md:flex flex-col w-full h-full max-h-[90vh] rounded-2xl overflow-hidden neobrutalist-card p-4 space-y-4">
-          <div className="flex-grow w-full rounded-2xl overflow-hidden h-full">
-            <IframeContent />
+          <div className="flex-grow w-full rounded-2xl overflow-hidden h-full relative">
+            {links.map(link => {
+                if (!link.embedUrl) return null;
+
+                const isActive = activeIframe === link.label;
+
+                if (link.label === 'Unsplash') {
+                    return (
+                        <div
+                            key={link.label}
+                            className={cn(
+                                "absolute inset-0 w-full h-full transition-opacity duration-500",
+                                isActive ? "opacity-100 z-10" : "opacity-0 z-0"
+                            )}
+                        >
+                            <Image
+                              src={link.embedUrl}
+                              alt="Unsplash Preview"
+                              fill
+                              style={{ objectFit: 'cover' }}
+                            />
+                        </div>
+                    );
+                }
+
+                return (
+                    <iframe
+                        key={link.label}
+                        src={link.embedUrl}
+                        width="100%"
+                        height="100%"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        scrolling="no"
+                        allowtransparency="true"
+                        className={cn(
+                            "absolute inset-0 w-full h-full transition-opacity duration-500",
+                            isActive ? "opacity-100 z-10" : "opacity-0 z-0"
+                        )}
+                    ></iframe>
+                );
+            })}
           </div>
-          {(activeIframe === 'YouTube' || (lastHovered === 'YouTube' && !activeIframe)) && (
+          {activeIframe === 'YouTube' && (
             <div className="flex items-center justify-between p-2 flex-shrink-0">
                 <p className="font-bold text-lg">My latest work</p>
                 <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-lg" size="lg">
@@ -274,7 +247,7 @@ export default function Home() {
                     {...link}
                     isActive={activeIframe === link.label}
                   />
-                  {(activeIframe === link.label || (lastHovered === link.label && !activeIframe)) && (
+                  {activeIframe === link.label && (
                     <div className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-card" style={{color: 'hsl(var(--card))'}}/>
                   )}
               </div>
@@ -285,5 +258,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
