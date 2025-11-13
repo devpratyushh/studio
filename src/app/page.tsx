@@ -3,8 +3,10 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
-import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, MessageCircle } from 'lucide-react';
+import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, Mail } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 // Inline SVG for Unsplash-like icon
 const UnsplashIcon = () => (
@@ -27,7 +29,7 @@ const UnsplashIcon = () => (
 // Inline SVG for Snapchat icon
 const SnapchatIcon = () => (
   <svg
-    className="h-6 w-6 neobrutalist-icon"
+    className="h-full w-full"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -87,28 +89,35 @@ export default function Home() {
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-portfolio'
     },
+  ];
+
+  const socialLinks = [
     {
       href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
       label: 'LinkedIn',
-      description: 'Connect with me professionally',
-      icon: <Linkedin className="h-6 w-6 neobrutalist-icon" />,
+      icon: <Linkedin className="h-full w-full" />,
       colorClass: 'bg-linkedin',
     },
     {
       href: 'https://www.snapchat.com/add/pratyushmishra',
       label: 'Snapchat',
-      description: 'Daily stories and fun',
       icon: <SnapchatIcon />,
       colorClass: 'bg-snapchat',
     },
-  ];
+    {
+      href: 'mailto:dev.pratyush@gmail.com',
+      label: 'Mail',
+      icon: <Mail className="h-full w-full" />,
+      colorClass: 'bg-gray-500',
+    }
+  ]
 
   return (
-    <div className="neobrutalist-card w-full max-w-md p-8 md:p-10 space-y-8">
+    <div className="neobrutalist-card w-full max-w-md p-8 md:p-10 space-y-6">
 
       {/* Profile Section */}
       <div className="flex flex-col items-center text-center space-y-3">
-        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-4 rounded-full overflow-hidden border-4 border-border shadow-lg">
+        <div className="relative h-28 w-28 md:h-32 md:w-32 mb-2 rounded-full overflow-hidden border-4 border-border shadow-lg">
           <Image
             src={profileImageUrl}
             alt={`Profile picture of ${profileName}`}
@@ -120,10 +129,27 @@ export default function Home() {
         </div>
         <h1 className="text-2xl md:text-3xl font-bold text-foreground">{profileName}</h1>
         <p className="text-md md:text-lg text-muted-foreground">{profileBio}</p>
+        <div className="flex space-x-3 pt-2">
+          {socialLinks.map((link) => (
+             <Link
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.label}
+              className={cn(
+                "neobrutalist-button !p-0 !w-8 !h-8 !rounded-full flex items-center justify-center text-white",
+                link.colorClass
+              )}
+            >
+              <div className="w-5 h-5">{link.icon}</div>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Links Section */}
-      <div className="space-y-4">
+      <div className="space-y-4 pt-2">
         {links.map((link, index) => (
           <ImageLinkButton
             key={index}
