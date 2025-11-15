@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ImageLinkButton, type ImageLinkItem } from '@/components/image-link-button';
-import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, Mail } from 'lucide-react';
+import { Youtube, Camera, Instagram as InstagramIcon, Wallpaper, Globe, Linkedin, Mail, Github } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -40,15 +40,21 @@ const LetterboxdIcon = () => (
 
 
 export default function Home() {
-  const [activeIframe, setActiveIframe] = React.useState<string>('YouTube');
+  const [activePersonality, setActivePersonality] = useState<'Kahanikaar' | 'Developer'>('Kahanikaar');
+  const [activeIframe, setActiveIframe] = React.useState<string | null>(null);
   const [gradient, setGradient] = useState<string | null>('--youtube-gradient');
-  
+  const [userHasHovered, setUserHasHovered] = useState(false);
+
   // Profile Information
   const profileImageUrl = "https://yt3.googleusercontent.com/VrL77p5yr8nmLus0Ai8psrmBfHZF9_foesJ009nnIjmPsXcUT2gLIqmAzWcY6yvFk5sZPDzmZyI=s160-c-k-c0x00ffffff-no-rj";
   const profileName = "Pratyush";
-  const profileBio = "Kahanikaar | Developer";
+  
+  const bios = {
+    Kahanikaar: "Kahanikaar",
+    Developer: "Developer"
+  };
 
-  const links: ImageLinkItem[] = [
+  const kahanikaarLinks: ImageLinkItem[] = [
     {
       href: 'https://www.youtube.com/@devpratyush',
       label: 'YouTube',
@@ -74,7 +80,7 @@ export default function Home() {
       description: 'Dopamine inducers.',
       icon: <InstagramIcon className="h-6 w-6 neobrutalist-icon" />,
       colorClass: 'bg-instagram',
-      embedUrl: 'https://www.instagram.com/dev.pratyushh/embed',
+      embedUrl: 'https://www.instagram.com/p/C9_-_7ty5q2/embed',
       gradient: '--instagram-gradient'
     },
     {
@@ -87,7 +93,7 @@ export default function Home() {
       gradient: '--wallpapers-gradient'
     },
     {
-      href: 'https://devpratyush.in.net/',
+      href: 'https://www.patyux.me',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
@@ -97,6 +103,38 @@ export default function Home() {
     },
   ];
 
+  const developerLinks: ImageLinkItem[] = [
+    {
+        href: 'https://github.com/mishrapratyush',
+        label: 'GitHub',
+        description: 'Code and projects.',
+        icon: <Github className="h-6 w-6 neobrutalist-icon" />,
+        colorClass: 'bg-gray-800',
+        embedUrl: 'https://github.com/mishrapratyush',
+        gradient: '--unsplash-gradient' // using unsplash as a placeholder
+      },
+      {
+        href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
+        label: 'LinkedIn',
+        description: 'Professional Profile',
+        icon: <Linkedin className="h-6 w-6" />,
+        colorClass: 'bg-blue-700',
+        embedUrl: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
+        gradient: '--portfolio-gradient'
+      },
+      {
+        href: 'https://www.patyux.me',
+        label: 'Personal Portfolio',
+        description: 'Aao Kabhi haveli pe',
+        icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
+        colorClass: 'bg-portfolio',
+        embedUrl: 'https://devpratyush.in.net/',
+        gradient: '--portfolio-gradient'
+      },
+  ];
+
+  const links = activePersonality === 'Kahanikaar' ? kahanikaarLinks : developerLinks;
+  
   const socialLinks = [
     {
       href: 'https://www.linkedin.com/in/pratyush-mishra-a1b3b31b3/',
@@ -116,32 +154,49 @@ export default function Home() {
       icon: <Mail className="h-full w-full" />,
       colorClass: 'text-red-500 hover:drop-shadow-[0_0_5px_#ef4444]',
     }
-  ]
+  ];
+
+  useEffect(() => {
+    // Set default active elements when personality changes
+    setUserHasHovered(false);
+    if (activePersonality === 'Kahanikaar') {
+      setActiveIframe('YouTube');
+      setGradient('--youtube-gradient');
+    } else {
+      setActiveIframe('GitHub');
+      setGradient('--unsplash-gradient');
+    }
+  }, [activePersonality]);
   
   useEffect(() => {
     document.body.style.setProperty('--active-gradient', `var(${gradient})`);
-    document.body.classList.add('gradient-active');
+    if (!document.body.classList.contains('gradient-active')) {
+      document.body.classList.add('gradient-active');
+    }
   }, [gradient]);
 
   const handleMouseEnter = (link: ImageLinkItem) => {
+    if (!userHasHovered) setUserHasHovered(true);
     setActiveIframe(link.label);
     if (link.gradient) {
       setGradient(link.gradient);
     }
   };
 
-  const handleMouseLeave = () => {
-    // No longer need to do anything complex here, as the active state handles it.
+  const handlePersonalityChange = (personality: 'Kahanikaar' | 'Developer') => {
+    setActivePersonality(personality);
   };
+  
+  const allLinks = [...kahanikaarLinks, ...developerLinks];
 
   return (
     <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 w-full max-w-7xl h-full p-4">
       {/* Left Section: Image */}
-       <div className="relative hidden md:flex flex-col w-full h-full max-h-[90vh] rounded-2xl overflow-hidden neobrutalist-card p-4 space-y-4">
+      <div className="relative hidden md:flex flex-col w-full h-[80vh] max-h-[90vh] rounded-2xl overflow-hidden neobrutalist-card p-4 space-y-4">
           <div className="flex-grow w-full rounded-2xl overflow-hidden h-full relative">
-            {links.map(link => {
+            {allLinks.map(link => {
                 if (!link.embedUrl) return null;
-
+                
                 const isActive = activeIframe === link.label;
 
                 if (link.label === 'Unsplash') {
@@ -150,7 +205,7 @@ export default function Home() {
                             key={link.label}
                             className={cn(
                                 "absolute inset-0 w-full h-full transition-opacity duration-500",
-                                isActive ? "opacity-100 z-10" : "opacity-0 z-0"
+                                isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                             )}
                         >
                             <Image
@@ -176,7 +231,7 @@ export default function Home() {
                         allowtransparency="true"
                         className={cn(
                             "absolute inset-0 w-full h-full transition-opacity duration-500",
-                            isActive ? "opacity-100 z-10" : "opacity-0 z-0"
+                            isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                         )}
                     ></iframe>
                 );
@@ -198,40 +253,45 @@ export default function Home() {
       <div className="w-full p-8 flex flex-col h-full overflow-y-auto">
         <div className="space-y-6 flex-grow pr-4">
           {/* Profile Section */}
-          <div className="neobrutalist-card bio-card p-6">
-              <div className="flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6">
+          <div className="neobrutalist-card bg-white p-6">
+            <div className="flex flex-col md:flex-row items-center text-center md:text-left space-y-4 md:space-y-0 md:space-x-6">
                 <div className="relative h-24 w-24 md:h-20 md:w-20 flex-shrink-0">
                     <Image
-                    src={profileImageUrl}
-                    alt={`Profile picture of ${profileName}`}
-                    fill
-                    style={{objectFit: 'cover'}}
-                    priority
-                    className="rounded-full drop-shadow-lg"
-                    data-ai-hint="profile picture person man"
+                        src={profileImageUrl}
+                        alt={`Profile picture of ${profileName}`}
+                        fill
+                        style={{objectFit: 'cover'}}
+                        priority
+                        className="rounded-[30px] drop-shadow-lg"
+                        data-ai-hint="profile picture person man"
                     />
                 </div>
-                <div className="flex flex-col">
-                  <h1 className="text-2xl font-bold text-foreground">{profileName}</h1>
-                  <p className="text-md text-white">{profileBio}</p>
+                <div className="flex flex-col relative">
+                    <h1 className="text-2xl font-bold text-foreground">{profileName}</h1>
+                    <p className="text-md text-gray-500">{bios[activePersonality]}</p>
                 </div>
-              </div>
-              <div className="flex justify-center md:justify-start space-x-4 pt-4 mt-4 md:mt-0 md:pt-0 md:ml-[calc(5rem+1.5rem)] border-t md:border-t-0 border-border/20">
-                  {socialLinks.map((link) => (
-                    <Link
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={link.label}
-                        className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
-                    >
-                        <div className="w-full h-full">
-                        {link.icon}
-                        </div>
-                    </Link>
-                  ))}
-              </div>
+                {/* Personality Toggle */}
+                <div className="absolute right-6 top-1/2 -translate-y-1/2 md:relative md:right-auto md:top-auto md:translate-y-0 md:ml-auto flex flex-col space-y-3">
+                  <button onClick={() => handlePersonalityChange('Kahanikaar')} className={cn("w-3 h-3 rounded-full border-2 border-border transition-colors", activePersonality === 'Kahanikaar' ? 'bg-primary' : 'bg-transparent hover:bg-primary/50')}></button>
+                  <button onClick={() => handlePersonalityChange('Developer')} className={cn("w-3 h-3 rounded-full border-2 border-border transition-colors", activePersonality === 'Developer' ? 'bg-primary' : 'bg-transparent hover:bg-primary/50')}></button>
+                </div>
+            </div>
+            <div className="flex justify-center md:justify-start space-x-4 pt-4 mt-4 md:mt-0 md:pt-0 md:ml-[calc(5rem+1.5rem)] border-t md:border-t-0 border-border/20">
+                {socialLinks.map((link) => (
+                  <Link
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      className={cn("w-6 h-6 flex items-center justify-center transition-all duration-300", link.colorClass)}
+                  >
+                      <div className="w-full h-full">
+                      {link.icon}
+                      </div>
+                  </Link>
+                ))}
+            </div>
           </div>
 
           {/* Links Section */}
@@ -241,7 +301,6 @@ export default function Home() {
                   key={link.label}
                   className="relative"
                   onMouseEnter={() => handleMouseEnter(link)}
-                  onMouseLeave={handleMouseLeave}
                 >
                   <ImageLinkButton
                     {...link}
@@ -258,7 +317,5 @@ export default function Home() {
     </div>
   );
 }
-
-    
 
     
