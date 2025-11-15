@@ -93,7 +93,7 @@ export default function Home() {
       gradient: '--wallpapers-gradient'
     },
     {
-      href: 'https://www.patyux.me',
+      href: 'https://patyux.me',
       label: 'Personal Portfolio',
       description: 'Aao Kabhi haveli pe',
       icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
@@ -123,7 +123,7 @@ export default function Home() {
         gradient: '--portfolio-gradient'
       },
       {
-        href: 'https://www.patyux.me',
+        href: 'https://patyux.me',
         label: 'Personal Portfolio',
         description: 'Aao Kabhi haveli pe',
         icon: <Globe className="h-6 w-6 neobrutalist-icon" />,
@@ -194,7 +194,7 @@ export default function Home() {
       {/* Left Section: Image */}
       <div className="relative hidden md:flex flex-col w-full h-[80vh] max-h-[90vh] rounded-2xl overflow-hidden neobrutalist-card p-4 space-y-4">
           <div className="flex-grow w-full rounded-2xl overflow-hidden h-full relative">
-            {allLinks.map(link => {
+            {allLinks.map((link, index) => {
                 if (!link.embedUrl) return null;
                 
                 const isActive = activeIframe === link.label;
@@ -202,7 +202,7 @@ export default function Home() {
                 if (link.label === 'Unsplash') {
                     return (
                         <div
-                            key={link.label}
+                            key={`${link.label}-${index}`}
                             className={cn(
                                 "absolute inset-0 w-full h-full transition-opacity duration-500",
                                 isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
@@ -220,7 +220,7 @@ export default function Home() {
 
                 return (
                     <iframe
-                        key={link.label}
+                        key={`${link.label}-${index}`}
                         src={link.embedUrl}
                         width="100%"
                         height="100%"
