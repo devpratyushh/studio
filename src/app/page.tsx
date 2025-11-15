@@ -295,7 +295,7 @@ export default function Home() {
           </div>
 
           {/* Links Section */}
-          <div className="space-y-4 pt-2">
+          <div className="space-y-4 pt-2 px-4">
             {links.map((link, index) => (
               <div
                   key={link.label}
